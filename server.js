@@ -189,6 +189,22 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Redirect legacy subpage paths cleanly to matching sections of the unified portfolio
+  const sectionRedirects = {
+    '/portfolio': '/#work',
+    '/services': '/#process',
+    '/case-studies': '/#process',
+    '/about': '/#about',
+    '/our-team': '/#about',
+    '/contact': '/#contact'
+  };
+  const cleanLookup = rawPath.replace(/\/+$/, '').replace(/\.html$/, '');
+  if (sectionRedirects[cleanLookup]) {
+    res.writeHead(302, { 'Location': sectionRedirects[cleanLookup] });
+    res.end();
+    return;
+  }
+
   // 2. Redirect .html extension to clean path (e.g. /services.html -> /services)
   // IMPORTANT: Do NOT redirect Google site verification files
   if (rawPath.endsWith('.html') && !rawPath.startsWith('/google')) {
