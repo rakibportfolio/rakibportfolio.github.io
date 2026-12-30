@@ -55,6 +55,14 @@ const CONTENT = {
     },
   ],
   shorts: [
+    {
+      mp4: "assets/videos/zentic-reels-before-after.mp4",
+      thumb: "assets/thumbs/zentic-reels-before-after.webp",
+      preview: "zentic-reels-before-after",
+      title: "Reels Before / After Showcase",
+      tag: "Agency · 3:4",
+      niche: "commercial",
+    },
     { drive: "1KGWQSWdX_WcsdPR0DSgu2AWFevzO0A87", title: "Glam Room Brand Reel", tag: "Agency · 9:16", niche: "commercial", preview: true },
     { drive: "1pQLYJI6H55MH_CYxZIXdxymKeYtxbyBI", title: "Student Visa Campaign", tag: "Commercial · 9:16", niche: "commercial", preview: true },
     { drive: "1TxR845-Bme-7VCIoR2_F0D-LjL00ga0j", title: "Americart Product Ad", tag: "E-Com · 3:4", niche: "ecommerce", preview: true },
@@ -107,6 +115,11 @@ function getEmbedUrl({ id, drive, fb }) {
 
 function getWatchUrl(item) {
   if (!item) return "";
+  if (item.mp4) {
+    return /^https?:\/\//i.test(item.mp4)
+      ? item.mp4
+      : `${window.location.origin}/${item.mp4.replace(/^\/+/, "")}`;
+  }
   if (item.fb) return item.fb;
   if (item.drive) return `https://drive.google.com/file/d/${item.drive}/view`;
   if (item.id) return `https://youtu.be/${item.id}`;
@@ -174,18 +187,34 @@ function getTheater() {
     tagEl.textContent = (item.tag || (vertical ? "9:16 REEL" : "16:9 FILM")).toUpperCase();
     titleEl.textContent = item.title;
     frame.classList.toggle("is-vertical", !!vertical);
+    frame.querySelector("video")?.pause();
     frame.innerHTML = "";
-    const iframe = document.createElement("iframe");
-    iframe.src = getEmbedUrl(item);
-    iframe.title = item.title;
-    iframe.className = "theater__video";
-    iframe.id = "theaterVideoFrame";
-    iframe.setAttribute("data-testid", "theater-iframe");
-    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-    iframe.loading = "eager";
-    frame.appendChild(iframe);
+    if (item.mp4) {
+      const video = document.createElement("video");
+      video.className = "theater__video";
+      video.id = "theaterVideoFrame";
+      video.setAttribute("data-testid", "theater-video");
+      video.src = item.mp4;
+      if (item.thumb) video.poster = item.thumb;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      frame.appendChild(video);
+      video.play().catch(() => {});
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = getEmbedUrl(item);
+      iframe.title = item.title;
+      iframe.className = "theater__video";
+      iframe.id = "theaterVideoFrame";
+      iframe.setAttribute("data-testid", "theater-iframe");
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.loading = "eager";
+      frame.appendChild(iframe);
+    }
     const service = getServiceForItem(item, vertical);
     bookEl.href = `/contact?style=${encodeURIComponent(item.title)}&service=${encodeURIComponent(service)}&mode=quick`;
     countEl.textContent = `${pad(idx + 1)} / ${pad(items.length)}`;
@@ -197,6 +226,7 @@ function getTheater() {
     el.classList.remove("is-open");
     document.documentElement.classList.remove("theater-open");
     el.setAttribute("aria-hidden", "true");
+    frame.querySelector("video")?.pause();
     frame.innerHTML = "";
     setTimeout(() => {
       if (!el.classList.contains("is-open")) el.hidden = true;
@@ -238,7 +268,7 @@ function getTheater() {
 
 /* ---------------- Video players ---------------- */
 function makePlayer(item, index, vertical = false, listRef = null) {
-  const { id, drive, thumb, fallback, title, tag, niche, preview } = item;
+  const { id, drive, mp4, thumb, fallback, title, tag, niche, preview } = item;
   const el = document.createElement("div");
   el.className = "player" + (vertical ? "" : " player--wide");
   el.dataset.cursor = "play";
@@ -267,7 +297,7 @@ function makePlayer(item, index, vertical = false, listRef = null) {
 
   const img = el.querySelector("img");
   img.addEventListener("load", () => {
-    if (!drive && img.naturalWidth <= 120 && !img.dataset.fb) {
+    if (!drive && !mp4 && img.naturalWidth <= 120 && !img.dataset.fb) {
       img.dataset.fb = "1";
       img.src = fbSrc;
     }
@@ -282,13 +312,14 @@ function makePlayer(item, index, vertical = false, listRef = null) {
     }
   });
 
-  if (finePointer && !reduceMotion && preview && drive) {
+  const previewSlug = typeof preview === "string" ? preview : preview && drive ? drive : "";
+  if (finePointer && !reduceMotion && previewSlug) {
     let previewVideo = null;
     el.addEventListener("pointerenter", () => {
       if (previewVideo) return;
       previewVideo = document.createElement("video");
       previewVideo.className = "player__preview";
-      previewVideo.src = `assets/previews/${drive}.mp4`;
+      previewVideo.src = `assets/previews/${previewSlug}.mp4`;
       previewVideo.muted = true;
       previewVideo.loop = true;
       previewVideo.playsInline = true;
@@ -1338,7 +1369,8 @@ function initContact() {
       const chosenStyle = styleSelect?.value.trim() || "";
       const chosenItem = chosenStyle ? findStyleItem(chosenStyle) : null;
       const styleUrl = getWatchUrl(chosenItem);
-      const styleDriveId = chosenItem?.drive || "";
+      const styleDriveId =
+        chosenItem?.drive || (typeof chosenItem?.preview === "string" ? chosenItem.preview : "");
       const service =
         activeMode === "detailed"
           ? serviceEl?.value || "Video Editing"

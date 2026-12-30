@@ -90,7 +90,7 @@ async function sendTelegramVideo(filePath, caption, replyMarkup = null) {
 function sanitizeVideoUrl(raw) {
   const val = (raw || '').trim();
   if (!val) return '';
-  if (/^https:\/\/(drive\.google\.com|youtu\.be|www\.youtube\.com|www\.facebook\.com)\//i.test(val)) {
+  if (/^https?:\/\/(drive\.google\.com|youtu\.be|www\.youtube\.com|www\.facebook\.com|zenticmedia\.com|www\.zenticmedia\.com|localhost(?::\d+)?)\//i.test(val)) {
     return val;
   }
   return '';
@@ -479,7 +479,7 @@ const server = http.createServer((req, res) => {
           `━━━━━━━━━━━━━━━━━━━━\n` +
           `🕒 <i>Received: ${nowStr} (BST)</i>`;
 
-        const replyMarkup = styleUrl
+        const replyMarkup = /^https:\/\//i.test(styleUrl)
           ? { inline_keyboard: [[{ text: '🎬 Watch Reference Video', url: styleUrl }]] }
           : null;
 
