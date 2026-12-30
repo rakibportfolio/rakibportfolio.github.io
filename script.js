@@ -8,12 +8,55 @@ const CONTENT = {
   showreel: "",
   longForm: [
     {
+      drive: "1NOOaaywwCjdtm4DMEakxKUZeLyUGcj-l",
+      title: "PitbullTax Software Ad",
+      tag: "US Commercial · 16:9",
+    },
+    {
+      drive: "1aIvxK7xSFSLfLyn2BtAbaX9p4wkElirk",
+      title: "Real Estate Showcase I",
+      tag: "4K Real Estate · 16:9",
+    },
+    {
+      drive: "1dkaonwmZqWAHscN2wclUNKi1wc8kyZlB",
+      title: "Real Estate Showcase II",
+      tag: "4K Real Estate · 16:9",
+    },
+    {
+      drive: "12mSVQj5MTYUvDu7h__Yhq4aBBskCfrzi",
+      title: "Sunamganj Land Agency I",
+      tag: "Aerial Promo · 16:9",
+    },
+    {
+      drive: "1bHn3wGJtjzPBx9xvXTXgEnkE9TluN1eG",
+      title: "Sunamganj Land Agency II",
+      tag: "Aerial Film · 16:9",
+    },
+    {
+      drive: "1I3312UmixbZll6h-E11WOFYU0KBw3eUk",
+      title: "Cinematic Studio Edit",
+      tag: "Motion & Cut · 16:9",
+    },
+    {
       id: "9htGN34HT3g",
       title: "High-Impact Brand Ad",
       tag: "Commercial · 16:9",
     },
   ],
   shorts: [
+    { drive: "1KGWQSWdX_WcsdPR0DSgu2AWFevzO0A87", title: "Glam Room Brand Reel", tag: "Agency · 9:16" },
+    { drive: "1pQLYJI6H55MH_CYxZIXdxymKeYtxbyBI", title: "Student Visa Campaign", tag: "Commercial · 9:16" },
+    { drive: "1TxR845-Bme-7VCIoR2_F0D-LjL00ga0j", title: "Americart Product Ad", tag: "E-Com · 3:4" },
+    { drive: "1Hmtzn6NR5wXZHfnkG15KXIHg9_uDiiPd", title: "Astra 20s Apparel Ad", tag: "Apparel · 3:4" },
+    { drive: "1GaswCe7SLz7-GZzbfeXR3g74MT5iL8ex", title: "Editorial Lifestyle Cut", tag: "Fashion · 9:16" },
+    { drive: "1EgeVsqJdSgMq-uD5qXpHpjrHrrsLhE49", title: "Creative Brand Promo 01", tag: "Motion · 9:16" },
+    { drive: "1fK46WHhuNGCwEYR4DvOHmRz_zwAf2Ozt", title: "Creative Brand Promo 02", tag: "Motion · 9:16" },
+    { drive: "1opGqdTP-IbIYHl5lhkgjiFvzDVbV2dqk", title: "Creative Brand Promo 03", tag: "Motion · 9:16" },
+    { drive: "189a6p1QX1ya-4sFLE8tsPqbT6N3TKXDI", title: "United Car Wash · Benefits", tag: "Ad Edit · 9:16" },
+    { drive: "1A7y2MLLLPPLAdqQsu3ui3dyTSFQuiiIL", title: "United Car Wash · Location", tag: "Ad Edit · 9:16" },
+    { drive: "1qjCN5LmpPi-4JJ06sg912nlO4zobqyxn", title: "United Car Wash · Offer", tag: "Ad Edit · 9:16" },
+    { drive: "1yySfxkiV-B3OVnFnFEDwCRU4dnZg4Y_q", title: "United Car Wash · Price", tag: "Ad Edit · 9:16" },
+    { drive: "1UkF_E68vGVfN2fkc6y0itCpNilMz1VPS", title: "United Car Wash · Remodel", tag: "Story · 9:16" },
     { id: "64a3iZGTxck", title: "Bangla Promo Reel 01" },
     { id: "s95dHcnrCB4", title: "Dynamic Hook Short" },
     { id: "lb9fAv15qq0", title: "Kinetic Storytelling" },
@@ -43,7 +86,7 @@ const timecode = (sec, fps = 30) =>
   `${pad(sec / 3600)}:${pad((sec / 60) % 60)}:${pad(sec % 60)}:${pad((sec % 1) * fps)}`;
 
 /* ---------------- Video players ---------------- */
-function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = false) {
+function makePlayer({ id, drive, fb, thumb, fallback, title, tag }, index, vertical = false) {
   const el = document.createElement("div");
   el.className = "player" + (vertical ? "" : " player--wide");
   el.dataset.cursor = "play";
@@ -52,8 +95,14 @@ function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = f
   el.setAttribute("aria-label", `Play ${title}`);
   const initialSrc =
     thumb ||
-    `https://img.youtube.com/vi/${id}/${finePointer && !vertical ? "maxresdefault" : "hqdefault"}.jpg`;
-  const fbSrc = fallback || `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    (drive
+      ? `assets/thumbs/${drive}.webp`
+      : `https://img.youtube.com/vi/${id}/${finePointer && !vertical ? "maxresdefault" : "hqdefault"}.jpg`);
+  const fbSrc =
+    fallback ||
+    (drive
+      ? `https://drive.google.com/thumbnail?id=${drive}&sz=w900`
+      : `https://img.youtube.com/vi/${id}/hqdefault.jpg`);
 
   el.innerHTML = `
     <img class="thumb" alt="" loading="lazy" decoding="async" src="${initialSrc}">
@@ -65,7 +114,7 @@ function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = f
 
   const img = el.querySelector("img");
   img.addEventListener("load", () => {
-    if (img.naturalWidth <= 120 && !img.dataset.fb) {
+    if (!drive && img.naturalWidth <= 120 && !img.dataset.fb) {
       img.dataset.fb = "1";
       img.src = fbSrc;
     }
@@ -84,6 +133,8 @@ function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = f
     const f = document.createElement("iframe");
     f.src = fb
       ? `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fb)}&show_text=false&autoplay=true&width=${Math.round(el.clientWidth) || 300}`
+      : drive
+      ? `https://drive.google.com/file/d/${drive}/preview`
       : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
     f.title = title;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -122,7 +173,7 @@ function buildWork() {
     CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
   }
   const sh = $("#shorts");
-  if (sh) CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
+  if (sh) CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ tag: "9:16", ...v }, i, true)));
   if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
     $("#showreelBlock").hidden = false;
     $("#showreelPlayer").replaceWith(makePlayer({ id: CONTENT.showreel, title: "Showreel 2026" }, 0));
@@ -134,7 +185,7 @@ function buildWork() {
     pLong.classList.toggle("is-single", CONTENT.longForm.length === 1);
     CONTENT.longForm.forEach((v, i) => pLong.appendChild(makePlayer(v, i)));
   }
-  if (pShort) CONTENT.shorts.forEach((v, i) => pShort.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
+  if (pShort) CONTENT.shorts.forEach((v, i) => pShort.appendChild(makePlayer({ tag: "9:16", ...v }, i, true)));
 }
 
 function initPortfolioFilters() {
