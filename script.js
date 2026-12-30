@@ -470,8 +470,8 @@ function initSpidey() {
       ctx.drawImage(base, 0, 0, S, S);
       ctx.globalCompositeOperation = "source-atop";
       const g = ctx.createRadialGradient(S * 0.55, S * 0.45, 40, S * 0.5, S * 0.5, S * 0.7);
-      g.addColorStop(0, "#ff3b2f");
-      g.addColorStop(1, "#a3120c");
+      g.addColorStop(0, "#E879F9");
+      g.addColorStop(1, "#580B82");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, S, S);
     };

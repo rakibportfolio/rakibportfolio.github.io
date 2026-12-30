@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#121110" />
+  <meta name="theme-color" content="#08010E" />
   <title>Zentic Media — Video Editing &amp; Creative Production Agency</title>
   <meta name="description" content="Official website of Zentic Media. High-retention video editing, motion graphics, YouTube cuts, viral short-form reels, SaaS promos &amp; commercial video ads." />
   <meta name="keywords" content="Zentic Media, Zentic, Video Editing Agency, High Retention Video Editing, SaaS Video Production, YouTube Video Editing, Motion Graphics, Commercial Video Ads, Short Form Reels" />
@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -89,21 +89,24 @@
     <!-- HERO + HANGING AGENCY STUDIO PASS -->
     <section class="hero" id="hero">
       <div class="hero__copy">
-        <p class="chip"><span class="dot dot--live"></span>Booking new brand &amp; creator sprints</p>
+        <p class="chip"><span class="dot dot--live"></span>Video Editing Agency · Now Booking Projects</p>
         <h1 class="hero__title">
           <span class="line"><span>Zentic</span></span>
-          <span class="line"><span>Media.</span></span>
+          <span class="line"><span class="hero__accent">Media<span class="hero__dot">.</span></span></span>
         </h1>
         <p class="hero__sub">
-          High-retention video editing &amp; motion graphics agency. We turn raw footage into scroll-stopping Reels, YouTube films &amp; high-ROAS video ads.
+          We turn raw footage into <strong>high-retention YouTube films</strong>, <strong>viral short-form Reels</strong> &amp; <strong>conversion-focused SaaS ads</strong>.
         </p>
         <div class="hero__actions">
-          <a href="#work" class="btn btn--light magnetic">See our work</a>
+          <a href="#work" class="btn btn--accent magnetic">See our work →</a>
           <a href="#contact" class="btn btn--ghost magnetic">Start a project</a>
         </div>
         <div class="hero__tools">
-          <span class="tool tool--ae">Ae</span>
-          <span class="tool tool--pr">Pr</span>
+          <div class="hero__tool-icons" aria-hidden="true">
+            <span class="tool tool--ae">Ae</span>
+            <span class="tool tool--pr">Pr</span>
+            <span class="tool tool--dr">Dr</span>
+          </div>
           <span class="hero__tools-text">After Effects · Premiere Pro · DaVinci Resolve</span>
         </div>
       </div>
@@ -112,9 +115,9 @@
         <svg class="lanyard" id="lanyard" aria-hidden="true">
           <defs>
             <linearGradient id="strapShade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#c4251c" />
-              <stop offset="50%" stop-color="#ff493d" />
-              <stop offset="100%" stop-color="#c4251c" />
+              <stop offset="0%" stop-color="#580B82" />
+              <stop offset="50%" stop-color="#B800F5" />
+              <stop offset="100%" stop-color="#580B82" />
             </linearGradient>
           </defs>
           <path id="strapPath" class="lanyard__strap" d="" />
@@ -123,16 +126,16 @@
           </text>
         </svg>
 
-        <div class="card" id="card" role="img" aria-label="Studio Pass: Md Rakibul Hasan, Founder &amp; CEO of Zentic Media. You can drag it.">
+        <div class="card" id="card" role="img" aria-label="Founder Pass: Md Rakibul Hasan, Founder &amp; CEO of Zentic Media. You can drag it.">
           <div class="card__inner">
             <div class="card__clip" aria-hidden="true"><span></span></div>
             <div class="card__slot" aria-hidden="true"></div>
             <div class="card__head">
-              <span>STUDIO PASS</span>
+              <span>FOUNDER PASS</span>
               <span class="card__rec"><i></i>REC</span>
             </div>
             <div class="card__photo">
-              <img src="assets/founder-card.webp" alt="Md Rakibul Hasan — Founder &amp; CEO of Zentic Media" draggable="false" decoding="async" />
+              <img src="assets/founder-card.webp?v=2" alt="Md Rakibul Hasan — Founder &amp; CEO of Zentic Media" draggable="false" decoding="async" />
               <span class="card__corner tl"></span><span class="card__corner tr"></span>
               <span class="card__corner bl"></span><span class="card__corner br"></span>
             </div>
@@ -312,7 +315,7 @@
         <div class="spidey__frame">
           <img class="spidey__base" src="assets/zentic-about-base.webp" alt="Zentic Media 3D Studio Emblem" draggable="false" loading="lazy" decoding="async" />
           <div class="spidey__mask" id="spideyMask">
-            <img class="spidey__alt" id="spideyAlt" src="assets/zentic-about-reveal.webp" alt="" draggable="false" decoding="async" />
+            <img class="spidey__alt" id="spideyAlt" src="assets/zentic-about-reveal.webp?v=2" alt="" draggable="false" decoding="async" />
             <canvas class="spidey__fallback" id="spideyFallback"></canvas>
           </div>
           <span class="spidey__ring" id="spideyRing"></span>
@@ -420,6 +423,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
