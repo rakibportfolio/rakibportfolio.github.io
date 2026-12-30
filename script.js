@@ -447,6 +447,7 @@ function makePlayer(item, index, vertical = false, listRef = null) {
 
 function buildWork() {
   const fillGroup = (container, list, vertical) => {
+    container.innerHTML = "";
     const entries = [];
     list.forEach((raw, i) => {
       const item = vertical ? { tag: "9:16", ...raw } : raw;
@@ -467,7 +468,7 @@ function buildWork() {
   if (sh) fillGroup(sh, CONTENT.shorts, true);
 
   const sr = $("#styleRefs");
-  if (sr) fillGroup(sr, CONTENT.styleRefs, true);
+  if (sr && !sr.children.length) fillGroup(sr, CONTENT.styleRefs, true);
 
   if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
     $("#showreelBlock").hidden = false;
@@ -482,7 +483,39 @@ function buildWork() {
     fillGroup(pLong, CONTENT.longForm, false);
   }
   if (pShort) fillGroup(pShort, CONTENT.shorts, true);
-  if (pStyle) fillGroup(pStyle, CONTENT.styleRefs, true);
+  if (pStyle && !pStyle.children.length) fillGroup(pStyle, CONTENT.styleRefs, true);
+}
+
+const BASE_LONG_FORM = [...CONTENT.longForm];
+const BASE_SHORTS = [...CONTENT.shorts];
+
+function applySyncedPortfolio(data) {
+  if (!data || !data.ok) return 0;
+  const knownLongIds = new Set(BASE_LONG_FORM.map((x) => x.drive || x.id).filter(Boolean));
+  const knownShortIds = new Set(BASE_SHORTS.map((x) => x.drive || x.id).filter(Boolean));
+  const newLong = (data.longForm || []).filter((v) => v.drive && !knownLongIds.has(v.drive));
+  const newShort = (data.shorts || []).filter((v) => v.drive && !knownShortIds.has(v.drive));
+
+  CONTENT.longForm = [...newLong, ...BASE_LONG_FORM];
+  CONTENT.shorts = [...newShort, ...BASE_SHORTS];
+  buildWork();
+  window.dispatchEvent(new Event("resize"));
+  window.dispatchEvent(new CustomEvent("zentic:portfolio-synced", {
+    detail: { longCount: newLong.length, shortCount: newShort.length, totalAdded: newLong.length + newShort.length }
+  }));
+  return newLong.length + newShort.length;
+}
+
+async function initDriveSync(force = false) {
+  try {
+    const resp = await fetch(`/api/drive-portfolio${force ? "?refresh=1" : ""}`);
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const added = applySyncedPortfolio(data);
+    return { ...data, totalAdded: added };
+  } catch {
+    return null;
+  }
 }
 
 function initPortfolioFilters() {
@@ -534,6 +567,18 @@ function initPortfolioFilters() {
     if (countEl) countEl.textContent = `Showing ${totalVisible} of ${totalCards} videos`;
   };
 
+  const updateButtonCounts = () => {
+    const lc = CONTENT.longForm.length;
+    const sc = CONTENT.shorts.length;
+    const rc = CONTENT.styleRefs.length;
+    formatBtns.forEach((b) => {
+      if (b.dataset.filter === "all") b.textContent = `All (${lc + sc + rc})`;
+      else if (b.dataset.filter === "long") b.textContent = `Long Form 16:9 (${lc})`;
+      else if (b.dataset.filter === "short") b.textContent = `Short Form 9:16 (${sc})`;
+      else if (b.dataset.filter === "style") b.textContent = `Style Refs (${rc})`;
+    });
+  };
+
   formatBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       formatBtns.forEach((b) => b.classList.remove("is-active"));
@@ -562,6 +607,23 @@ function initPortfolioFilters() {
     });
   }
 
+  const syncBtn = $("#syncDriveBtn");
+  if (syncBtn) {
+    syncBtn.addEventListener("click", async () => {
+      syncBtn.disabled = true;
+      syncBtn.textContent = "Syncing Drive...";
+      const res = await initDriveSync(true);
+      syncBtn.disabled = false;
+      syncBtn.textContent = res ? `↻ Synced (${res.totalAdded} Drive)` : "↻ Sync Drive";
+    });
+  }
+
+  window.addEventListener("zentic:portfolio-synced", () => {
+    updateButtonCounts();
+    applyFilters();
+  });
+
+  updateButtonCounts();
   applyFilters();
 }
 
@@ -1218,11 +1280,7 @@ function initContact() {
     const notesEl = $("#briefNotes");
 
     // Build lookup list of all portfolio videos + external style references for the picker
-    const ALL_STYLES = [
-      ...CONTENT.longForm.map((v) => ({ ...v, vertical: false })),
-      ...CONTENT.shorts.map((v) => ({ tag: "9:16 Reel", ...v, vertical: true })),
-      ...CONTENT.styleRefs.map((v) => ({ ...v, vertical: true })),
-    ];
+    let ALL_STYLES = [];
     const findStyleItem = (title) => ALL_STYLES.find((s) => s.title === title);
     const getThumbUrl = (s) =>
       s.thumb ||
@@ -1230,7 +1288,15 @@ function initContact() {
         ? `assets/thumbs/${s.drive}.webp`
         : `https://img.youtube.com/vi/${s.id}/hqdefault.jpg`);
 
-    if (styleSelect) {
+    const populateStyleOptions = () => {
+      ALL_STYLES = [
+        ...CONTENT.longForm.map((v) => ({ ...v, vertical: false })),
+        ...CONTENT.shorts.map((v) => ({ tag: "9:16 Reel", ...v, vertical: true })),
+        ...CONTENT.styleRefs.map((v) => ({ ...v, vertical: true })),
+      ];
+      if (!styleSelect) return;
+      const prevVal = styleSelect.value;
+      styleSelect.innerHTML = "";
       const mkOpt = (v) => {
         const o = document.createElement("option");
         o.value = v.title;
@@ -1256,7 +1322,10 @@ function initContact() {
       grpRefs.label = "Style References (3rd-Party Inspiration)";
       CONTENT.styleRefs.forEach((v) => grpRefs.appendChild(mkOpt(v)));
       styleSelect.appendChild(grpRefs);
-    }
+
+      if (prevVal && findStyleItem(prevVal)) styleSelect.value = prevVal;
+    };
+    populateStyleOptions();
 
     // Scope & Price Calculator
     const calcFormat = $("#calcFormat");
@@ -1386,6 +1455,11 @@ function initContact() {
     syncStylePreview(!reqService);
     updateEstimate(false);
     setMode(reqMode === "detailed" ? "detailed" : "quick");
+    window.addEventListener("zentic:portfolio-synced", () => {
+      populateStyleOptions();
+      if (paramStyle && findStyleItem(paramStyle)) styleSelect.value = paramStyle;
+      syncStylePreview(false);
+    });
 
     const buildBrief = () => {
       const name = $("#briefName")?.value.trim() || "";
@@ -1757,6 +1831,7 @@ initReveal();
 initNav();
 initMagnetic();
 initContact();
+initDriveSync();
 initSpidey();
 initTimeline();
 const collab = initCollab();
