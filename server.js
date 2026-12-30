@@ -140,13 +140,21 @@ function buildSyncedVideoMeta(rawTitle, vertical, subfolderName = '') {
     `${bracketText} ${subfolderName} ${clean}`,
     vertical ? 'commercial' : 'commercial'
   );
-  const title = clean.replace(/[_]+/g, ' ').replace(/\s{2,}/g, ' ').trim() || 'Client Edit';
+  if (!clean.includes(' ') && /[-_]/.test(clean)) {
+    clean = clean.replace(/^\d+[-_]\d{8,}[-_]?/, '').replace(/[-_]+/g, ' ');
+  } else {
+    clean = clean.replace(/[_]+/g, ' ');
+  }
+  const title = clean.replace(/\s{2,}/g, ' ').trim() || 'Client Edit';
   return {
     title,
     niche: detected.niche,
     tag: `${detected.label} · ${vertical ? '9:16' : '16:9'}`
   };
 }
+
+const driveThumbUrlMap = new Map();
+const driveThumbCache = new Map();
 
 function parseEmbeddedDriveFolder(html) {
   const files = [];
@@ -175,21 +183,54 @@ function parseEmbeddedDriveFolder(html) {
     if (!isVideo) continue;
 
     const thumbMatch = chunk.match(/<div class="flip-entry-thumb">[\s\S]*?<img[^>]+src="([^"]+)"/);
-    let thumbUrl = thumbMatch ? decodeHtmlEntities(thumbMatch[1]) : '';
-    if (thumbUrl && thumbUrl.includes('googleusercontent.com')) {
-      thumbUrl = thumbUrl.replace(/=s\d+(-[a-z]+)?$/i, '=s900');
-    } else {
-      thumbUrl = `https://drive.google.com/thumbnail?id=${entryId}&sz=w900`;
+    let upstreamThumb = thumbMatch ? decodeHtmlEntities(thumbMatch[1]) : '';
+    if (upstreamThumb && upstreamThumb.includes('googleusercontent.com')) {
+      upstreamThumb = upstreamThumb.replace(/=s\d+(-[a-z]+)?$/i, '=s900');
+      driveThumbUrlMap.set(entryId, upstreamThumb);
     }
 
     files.push({
       drive: entryId,
       rawTitle,
-      thumb: thumbUrl,
+      thumb: `/api/drive-thumb/${entryId}`,
       fallback: `https://drive.google.com/thumbnail?id=${entryId}&sz=w900`
     });
   }
   return { files, subfolders };
+}
+
+async function fetchDriveThumbnail(fileId) {
+  const cached = driveThumbCache.get(fileId);
+  if (cached && cached.expiresAt > Date.now()) return cached;
+
+  const candidates = [];
+  const mapped = driveThumbUrlMap.get(fileId);
+  if (mapped) candidates.push(mapped);
+  candidates.push(`https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w900`);
+  candidates.push(`https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}=w900`);
+
+  for (const url of candidates) {
+    try {
+      const resp = await fetch(url, {
+        headers: { 'User-Agent': 'ZenticStudioSync/1.0' },
+        signal: AbortSignal.timeout(8000)
+      });
+      const ct = resp.headers.get('content-type') || '';
+      if (resp.ok && ct.startsWith('image/')) {
+        const buf = Buffer.from(await resp.arrayBuffer());
+        if (buf.length > 200) {
+          if (driveThumbCache.size >= 120) {
+            const firstKey = driveThumbCache.keys().next().value;
+            if (firstKey) driveThumbCache.delete(firstKey);
+          }
+          const entry = { buf, contentType: ct, expiresAt: Date.now() + 3600 * 1000 };
+          driveThumbCache.set(fileId, entry);
+          return entry;
+        }
+      }
+    } catch {}
+  }
+  return null;
 }
 
 async function fetchDriveFolderVideos(folderId, vertical, depth = 0, subfolderName = '') {
@@ -350,6 +391,36 @@ const server = http.createServer((req, res) => {
       'Access-Control-Max-Age': '86400'
     });
     res.end();
+    return;
+  }
+
+  // Same-Origin Google Drive Thumbnail Proxy (avoids IP-signed lh3 403s & cross-origin browser blocks)
+  if (req.method === 'GET' && rawPath.startsWith('/api/drive-thumb/')) {
+    const fileId = rawPath.slice('/api/drive-thumb/'.length).replace(/\/+$/, '');
+    if (!/^[A-Za-z0-9_-]{10,80}$/.test(fileId)) {
+      res.writeHead(400, { 'Content-Type': 'text/plain' });
+      res.end('Invalid file ID');
+      return;
+    }
+    fetchDriveThumbnail(fileId)
+      .then((thumb) => {
+        if (!thumb) {
+          res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+          res.end('Thumbnail unavailable');
+          return;
+        }
+        res.writeHead(200, {
+          'Content-Type': thumb.contentType,
+          'Content-Length': thumb.buf.length,
+          'Cache-Control': 'public, max-age=3600',
+          'Access-Control-Allow-Origin': '*'
+        });
+        res.end(thumb.buf);
+      })
+      .catch(() => {
+        res.writeHead(502, { 'Content-Type': 'text/plain' });
+        res.end('Upstream thumbnail error');
+      });
     return;
   }
 

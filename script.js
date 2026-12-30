@@ -276,6 +276,9 @@ function makePlayer(item, index, vertical = false, listRef = null) {
     if (!img.dataset.fb) {
       img.dataset.fb = "1";
       img.src = fbSrc;
+    } else if (img.dataset.fb === "1") {
+      img.dataset.fb = "2";
+      img.style.display = "none";
     }
   });
 
