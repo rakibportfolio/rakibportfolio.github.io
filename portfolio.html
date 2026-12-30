@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body>
 
@@ -54,10 +54,9 @@
       <p class="lead">High-retention long-form campaigns and vertical short-form cuts edited in Premiere Pro &amp; After Effects.</p>
 
       <div class="filter-bar" role="group" aria-label="Filter videos by format">
-        <button type="button" class="filter-btn is-active" data-filter="all">All (39)</button>
+        <button type="button" class="filter-btn is-active" data-filter="all">All (32)</button>
         <button type="button" class="filter-btn" data-filter="long">Long Form 16:9 (7)</button>
         <button type="button" class="filter-btn" data-filter="short">Short Form 9:16 (25)</button>
-        <button type="button" class="filter-btn" data-filter="style">Style Refs (7)</button>
       </div>
 
       <div class="niche-bar" role="group" aria-label="Filter videos by industry niche">
@@ -69,7 +68,7 @@
       </div>
 
       <div class="filter-meta mono">
-        <span id="filterCount">Showing 39 of 39 videos</span>
+        <span id="filterCount">Showing 32 of 32 edits</span>
         <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
           <span>Hover flagged cards for 3s preview · Click any card for Theater Mode</span>
           <button type="button" id="syncDriveBtn" class="sync-pill">↻ Sync Drive</button>
@@ -86,23 +85,12 @@
         <div class="pf-grid--long" id="portfolioLongGrid"></div>
       </div>
 
-      <div class="block" id="pfShortSection">
+      <div class="block" id="pfShortSection" style="margin-bottom: 24px;">
         <div class="block__label">
           <span>Short form</span>
           <span class="mono">9:16 &amp; 3:4 · Reels, Shorts &amp; Social Ads</span>
         </div>
         <div class="pf-grid--short shorts" id="portfolioShortGrid"></div>
-      </div>
-
-      <div class="block" id="pfStyleSection" style="margin-bottom: 24px;">
-        <div class="block__label">
-          <span>Style inspirations</span>
-          <span class="mono">External Reference Looks · Credited Creators</span>
-        </div>
-        <p class="ref-notice">
-          <strong>Style choice declaration:</strong> The edits below were created by third-party editors and brands (credited on each card &amp; embedded via official Pinterest links). They are displayed here solely so you can point to a visual direction — order any look and Zentic Media will craft a 100% original video from your own footage.
-        </p>
-        <div class="pf-grid--short shorts" id="portfolioStyleGrid"></div>
       </div>
 
       <div class="pf-empty" id="pfEmpty" hidden>
@@ -140,6 +128,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

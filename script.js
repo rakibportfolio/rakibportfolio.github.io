@@ -81,85 +81,6 @@ const CONTENT = {
     { id: "JySj-Hs28-4", title: "Bangla Promo Short", niche: "bangla" },
     { id: "Gv3dhiOLS80", title: "Story Hook Reel", niche: "bangla" },
   ],
-  styleRefs: [
-    {
-      pin: "1100004277770679665",
-      title: "Dubai Luxury Real Estate Look I",
-      tag: "Style Ref · Real Estate",
-      credit: "Anas Shaikh",
-      creditUrl: "https://www.pinterest.com/anasshaikhonwork/",
-      thumb: "https://i.pinimg.com/736x/33/f4/e2/33f4e235ab8dcf75a2b0858495434eca.jpg",
-      fallback: "https://i.pinimg.com/236x/33/f4/e2/33f4e235ab8dcf75a2b0858495434eca.jpg",
-      niche: "realestate",
-      isRef: true,
-    },
-    {
-      pin: "1100004277771449563",
-      title: "Dubai Real Estate Hook Look II",
-      tag: "Style Ref · Real Estate",
-      credit: "Anas Shaikh",
-      creditUrl: "https://www.pinterest.com/anasshaikhonwork/",
-      thumb: "https://i.pinimg.com/736x/03/ed/7b/03ed7b7e2dd4fe373c43efb9bfbb5ad9.jpg",
-      fallback: "https://i.pinimg.com/236x/03/ed/7b/03ed7b7e2dd4fe373c43efb9bfbb5ad9.jpg",
-      niche: "realestate",
-      isRef: true,
-    },
-    {
-      pin: "877920521130797010",
-      title: "Dubai Landmark Motion Look",
-      tag: "Style Ref · Dubai Reel",
-      credit: "Rv.x_editor",
-      creditUrl: "https://www.pinterest.com/rvxeditor52/",
-      thumb: "https://i.pinimg.com/736x/c7/4e/a3/c74ea38b297f7fc890d0b9a4c2f6b595.jpg",
-      fallback: "https://i.pinimg.com/236x/c7/4e/a3/c74ea38b297f7fc890d0b9a4c2f6b595.jpg",
-      niche: "realestate",
-      isRef: true,
-    },
-    {
-      pin: "647322146486585508",
-      title: "Migration Agency Promo Look I",
-      tag: "Style Ref · Agency",
-      credit: "Nexus Migration",
-      creditUrl: "https://www.pinterest.com/nexusmigrationdxb/",
-      thumb: "https://i.pinimg.com/736x/72/ab/f1/72abf14083989d52a9620263e6641201.jpg",
-      fallback: "https://i.pinimg.com/236x/72/ab/f1/72abf14083989d52a9620263e6641201.jpg",
-      niche: "commercial",
-      isRef: true,
-    },
-    {
-      pin: "647322146486616696",
-      title: "Migration Agency Promo Look II",
-      tag: "Style Ref · Agency",
-      credit: "Nexus Migration",
-      creditUrl: "https://www.pinterest.com/nexusmigrationdxb/",
-      thumb: "https://i.pinimg.com/736x/a8/23/31/a82331df3363aa6927b4531b118ed6b1.jpg",
-      fallback: "https://i.pinimg.com/236x/a8/23/31/a82331df3363aa6927b4531b118ed6b1.jpg",
-      niche: "commercial",
-      isRef: true,
-    },
-    {
-      pin: "745486544616347908",
-      title: "Study Agency Kinetic Promo Look",
-      tag: "Style Ref · Bangla",
-      credit: "Samiul Hafiz",
-      creditUrl: "https://www.pinterest.com/samiulhafiz1/",
-      thumb: "https://i.pinimg.com/736x/1f/d6/9f/1fd69fe5bf4a09b7081820c226ed9246.jpg",
-      fallback: "https://i.pinimg.com/236x/1f/d6/9f/1fd69fe5bf4a09b7081820c226ed9246.jpg",
-      niche: "bangla",
-      isRef: true,
-    },
-    {
-      pin: "1092967403347943535",
-      title: "NFC Smart Card Motion Look",
-      tag: "Style Ref · Tech Motion",
-      credit: "INTRO™",
-      creditUrl: "https://www.pinterest.com/Introcardbd/",
-      thumb: "https://i.pinimg.com/736x/4d/4e/8f/4d4e8fcd50557892d87ae5f70c521c96.jpg",
-      fallback: "https://i.pinimg.com/236x/4d/4e/8f/4d4e8fcd50557892d87ae5f70c521c96.jpg",
-      niche: "ecommerce",
-      isRef: true,
-    },
-  ],
 };
 
 const GOO_ENABLED = true;
@@ -176,8 +97,7 @@ const timecode = (sec, fps = 30) =>
   `${pad(sec / 3600)}:${pad((sec / 60) % 60)}:${pad(sec % 60)}:${pad((sec % 1) * fps)}`;
 
 /* ---------------- Cinema Lightbox Theater ---------------- */
-function getEmbedUrl({ id, drive, fb, pin }) {
-  if (pin) return `https://assets.pinterest.com/ext/embed.html?id=${pin}&src=oembed`;
+function getEmbedUrl({ id, drive, fb }) {
   if (fb) {
     return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fb)}&show_text=false&autoplay=true`;
   }
@@ -187,7 +107,6 @@ function getEmbedUrl({ id, drive, fb, pin }) {
 
 function getWatchUrl(item) {
   if (!item) return "";
-  if (item.pin) return `https://www.pinterest.com/pin/${item.pin}/`;
   if (item.fb) return item.fb;
   if (item.drive) return `https://drive.google.com/file/d/${item.drive}/view`;
   if (item.id) return `https://youtu.be/${item.id}`;
@@ -217,7 +136,6 @@ function getTheater() {
         <div class="theater__info">
           <div class="theater__eyebrow"><i></i><span id="theaterTag">ZENTIC STUDIO</span></div>
           <h3 class="theater__title" id="theaterTitle">Project Title</h3>
-          <p class="theater__credit" id="theaterCredit" hidden></p>
         </div>
         <div class="theater__controls">
           <a href="/contact" class="btn btn--light theater__book" id="theaterBook">I Want an Edit Like This →</a>
@@ -240,7 +158,6 @@ function getTheater() {
   const frame = $("#theaterFrame", el);
   const titleEl = $("#theaterTitle", el);
   const tagEl = $("#theaterTag", el);
-  const creditEl = $("#theaterCredit", el);
   const bookEl = $("#theaterBook", el);
   const countEl = $("#theaterCount", el);
   const prevBtn = $("#theaterPrev", el);
@@ -256,25 +173,7 @@ function getTheater() {
     const { item, vertical } = entry;
     tagEl.textContent = (item.tag || (vertical ? "9:16 REEL" : "16:9 FILM")).toUpperCase();
     titleEl.textContent = item.title;
-    if (creditEl) {
-      if (item.isRef && item.credit) {
-        const pinUrl = getWatchUrl(item);
-        creditEl.hidden = false;
-        creditEl.innerHTML = "";
-        const label = document.createTextNode(`Style reference only · Edited by ${item.credit} · `);
-        const link = document.createElement("a");
-        link.href = pinUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Watch Original Pin on Pinterest ↗";
-        creditEl.append(label, link);
-      } else {
-        creditEl.hidden = true;
-        creditEl.textContent = "";
-      }
-    }
     frame.classList.toggle("is-vertical", !!vertical);
-    frame.classList.toggle("is-pinterest", !!item.pin);
     frame.innerHTML = "";
     const iframe = document.createElement("iframe");
     iframe.src = getEmbedUrl(item);
@@ -284,11 +183,10 @@ function getTheater() {
     iframe.setAttribute("data-testid", "theater-iframe");
     iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     iframe.allowFullscreen = true;
-    iframe.referrerPolicy = item.pin ? "no-referrer" : "strict-origin-when-cross-origin";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.loading = "eager";
     frame.appendChild(iframe);
     const service = getServiceForItem(item, vertical);
-    bookEl.textContent = item.isRef ? "Order Similar Style →" : "I Want an Edit Like This →";
     bookEl.href = `/contact?style=${encodeURIComponent(item.title)}&service=${encodeURIComponent(service)}&mode=quick`;
     countEl.textContent = `${pad(idx + 1)} / ${pad(items.length)}`;
     prevBtn.disabled = items.length <= 1;
@@ -340,14 +238,14 @@ function getTheater() {
 
 /* ---------------- Video players ---------------- */
 function makePlayer(item, index, vertical = false, listRef = null) {
-  const { id, drive, pin, thumb, fallback, title, tag, niche, preview, isRef, credit } = item;
+  const { id, drive, thumb, fallback, title, tag, niche, preview } = item;
   const el = document.createElement("div");
-  el.className = "player" + (vertical ? "" : " player--wide") + (isRef ? " player--ref" : "");
+  el.className = "player" + (vertical ? "" : " player--wide");
   el.dataset.cursor = "play";
   if (niche) el.dataset.niche = niche;
   el.tabIndex = 0;
   el.setAttribute("role", "button");
-  el.setAttribute("aria-label", isRef ? `View style reference ${title} by ${credit}` : `Play ${title}`);
+  el.setAttribute("aria-label", `Play ${title}`);
   const initialSrc =
     thumb ||
     (drive
@@ -360,8 +258,7 @@ function makePlayer(item, index, vertical = false, listRef = null) {
       : `https://img.youtube.com/vi/${id}/hqdefault.jpg`);
 
   el.innerHTML = `
-    <img class="thumb" alt="" loading="lazy" decoding="async" ${pin ? 'referrerpolicy="no-referrer"' : ""} src="${initialSrc}">
-    ${isRef && credit ? `<span class="player__badge">Style Ref · ${credit}</span>` : ""}
+    <img class="thumb" alt="" loading="lazy" decoding="async" src="${initialSrc}">
     <span class="player__btn" aria-hidden="true"></span>
     <div class="player__meta">
       <div class="player__title">${title}</div>
@@ -467,9 +364,6 @@ function buildWork() {
   const sh = $("#shorts");
   if (sh) fillGroup(sh, CONTENT.shorts, true);
 
-  const sr = $("#styleRefs");
-  if (sr && !sr.children.length) fillGroup(sr, CONTENT.styleRefs, true);
-
   if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
     $("#showreelBlock").hidden = false;
     $("#showreelPlayer").replaceWith(makePlayer({ id: CONTENT.showreel, title: "Showreel 2026" }, 0));
@@ -477,13 +371,11 @@ function buildWork() {
 
   const pLong = $("#portfolioLongGrid");
   const pShort = $("#portfolioShortGrid");
-  const pStyle = $("#portfolioStyleGrid");
   if (pLong) {
     pLong.classList.toggle("is-single", CONTENT.longForm.length === 1);
     fillGroup(pLong, CONTENT.longForm, false);
   }
   if (pShort) fillGroup(pShort, CONTENT.shorts, true);
-  if (pStyle && !pStyle.children.length) fillGroup(pStyle, CONTENT.styleRefs, true);
 }
 
 const BASE_LONG_FORM = [...CONTENT.longForm];
@@ -523,7 +415,6 @@ function initPortfolioFilters() {
   const nicheBtns = $$(".niche-btn");
   const longSection = $("#pfLongSection");
   const shortSection = $("#pfShortSection");
-  const styleSection = $("#pfStyleSection");
   const countEl = $("#filterCount");
   const emptyEl = $("#pfEmpty");
   const resetBtn = $("#pfResetBtn");
@@ -535,8 +426,7 @@ function initPortfolioFilters() {
   const applyFilters = () => {
     let longVisible = 0;
     let shortVisible = 0;
-    let styleVisible = 0;
-    const totalCards = $$("#portfolioLongGrid .player, #portfolioShortGrid .player, #portfolioStyleGrid .player").length;
+    const totalCards = $$("#portfolioLongGrid .player, #portfolioShortGrid .player").length;
 
     $$("#portfolioLongGrid .player").forEach((card) => {
       const show = (activeFormat === "all" || activeFormat === "long") &&
@@ -552,30 +442,20 @@ function initPortfolioFilters() {
       if (show) shortVisible++;
     });
 
-    $$("#portfolioStyleGrid .player").forEach((card) => {
-      const show = (activeFormat === "all" || activeFormat === "style") &&
-        (activeNiche === "all" || card.dataset.niche === activeNiche);
-      card.hidden = !show;
-      if (show) styleVisible++;
-    });
-
     longSection.hidden = longVisible === 0;
     shortSection.hidden = shortVisible === 0;
-    if (styleSection) styleSection.hidden = styleVisible === 0;
-    const totalVisible = longVisible + shortVisible + styleVisible;
+    const totalVisible = longVisible + shortVisible;
     if (emptyEl) emptyEl.hidden = totalVisible > 0;
-    if (countEl) countEl.textContent = `Showing ${totalVisible} of ${totalCards} videos`;
+    if (countEl) countEl.textContent = `Showing ${totalVisible} of ${totalCards} edits`;
   };
 
   const updateButtonCounts = () => {
     const lc = CONTENT.longForm.length;
     const sc = CONTENT.shorts.length;
-    const rc = CONTENT.styleRefs.length;
     formatBtns.forEach((b) => {
-      if (b.dataset.filter === "all") b.textContent = `All (${lc + sc + rc})`;
+      if (b.dataset.filter === "all") b.textContent = `All (${lc + sc})`;
       else if (b.dataset.filter === "long") b.textContent = `Long Form 16:9 (${lc})`;
       else if (b.dataset.filter === "short") b.textContent = `Short Form 9:16 (${sc})`;
-      else if (b.dataset.filter === "style") b.textContent = `Style Refs (${rc})`;
     });
   };
 
@@ -1279,7 +1159,7 @@ function initContact() {
     const serviceEl = $("#briefService");
     const notesEl = $("#briefNotes");
 
-    // Build lookup list of all portfolio videos + external style references for the picker
+    // Build lookup list of all portfolio videos for the visual style picker
     let ALL_STYLES = [];
     const findStyleItem = (title) => ALL_STYLES.find((s) => s.title === title);
     const getThumbUrl = (s) =>
@@ -1292,7 +1172,6 @@ function initContact() {
       ALL_STYLES = [
         ...CONTENT.longForm.map((v) => ({ ...v, vertical: false })),
         ...CONTENT.shorts.map((v) => ({ tag: "9:16 Reel", ...v, vertical: true })),
-        ...CONTENT.styleRefs.map((v) => ({ ...v, vertical: true })),
       ];
       if (!styleSelect) return;
       const prevVal = styleSelect.value;
@@ -1300,7 +1179,7 @@ function initContact() {
       const mkOpt = (v) => {
         const o = document.createElement("option");
         o.value = v.title;
-        o.textContent = `${v.title} (${(v.tag || "9:16").split("·")[0].trim()}${v.credit ? ` · by ${v.credit}` : ""})`;
+        o.textContent = `${v.title} (${(v.tag || "9:16").split("·")[0].trim()})`;
         return o;
       };
       const noneOpt = document.createElement("option");
@@ -1317,11 +1196,6 @@ function initContact() {
       grpShort.label = "Short Form (9:16 & 3:4)";
       CONTENT.shorts.forEach((v) => grpShort.appendChild(mkOpt({ tag: "9:16", ...v })));
       styleSelect.appendChild(grpShort);
-
-      const grpRefs = document.createElement("optgroup");
-      grpRefs.label = "Style References (3rd-Party Inspiration)";
-      CONTENT.styleRefs.forEach((v) => grpRefs.appendChild(mkOpt(v)));
-      styleSelect.appendChild(grpRefs);
 
       if (prevVal && findStyleItem(prevVal)) styleSelect.value = prevVal;
     };
@@ -1381,15 +1255,9 @@ function initContact() {
       const found = findStyleItem(selectedTitle);
       if (found) {
         if (stylePreviewCard) stylePreviewCard.hidden = false;
-        if (styleThumb) {
-          styleThumb.referrerPolicy = found.pin ? "no-referrer" : "strict-origin-when-cross-origin";
-          styleThumb.src = getThumbUrl(found);
-        }
+        if (styleThumb) styleThumb.src = getThumbUrl(found);
         if (styleTitlePreview) styleTitlePreview.textContent = found.title;
-        if (styleTagPreview) {
-          const baseTag = (found.tag || (found.vertical ? "9:16 Reel" : "16:9 Film")).toUpperCase();
-          styleTagPreview.textContent = found.credit ? `${baseTag} · EDITED BY ${found.credit.toUpperCase()}` : baseTag;
-        }
+        if (styleTagPreview) styleTagPreview.textContent = (found.tag || (found.vertical ? "9:16 Reel" : "16:9 Film")).toUpperCase();
         if (styleWatchLink) styleWatchLink.href = getWatchUrl(found) || "#";
         if (syncService && serviceEl) {
           const inferred = getServiceForItem(found, found.vertical);
@@ -1468,7 +1336,6 @@ function initContact() {
       const chosenItem = chosenStyle ? findStyleItem(chosenStyle) : null;
       const styleUrl = getWatchUrl(chosenItem);
       const styleDriveId = chosenItem?.drive || "";
-      const styleCredit = chosenItem?.isRef ? chosenItem.credit || "" : "";
       const service =
         activeMode === "detailed"
           ? serviceEl?.value || "Video Editing"
@@ -1488,7 +1355,6 @@ function initContact() {
         styleRef: chosenStyle,
         styleUrl,
         styleDriveId,
-        styleCredit,
         notes,
       };
     };
@@ -1500,16 +1366,13 @@ function initContact() {
       status.hidden = false;
     };
 
-    const formatMsg = ({ mode, name, contact, service, estimate, styleRef, styleUrl, styleCredit, notes }) => {
-      const styleLine = styleRef
-        ? `Reference Style: ${styleRef}${styleCredit ? ` (3rd-party style inspiration by ${styleCredit})` : ""}\n`
-        : "";
+    const formatMsg = ({ mode, name, contact, service, estimate, styleRef, styleUrl, notes }) => {
       if (mode === "quick") {
         return (
           `Hi Md Rakibul Hasan / Zentic Media,\n\n` +
           `Name: ${name}\nContact: ${contact}\n` +
           `Request: I want an edit like this\n` +
-          styleLine +
+          (styleRef ? `Reference Style: ${styleRef}\n` : "") +
           (styleUrl ? `Video Link: ${styleUrl}\n` : "") +
           `Service: ${service}` +
           (notes ? `\nNote / Link: ${notes}` : "")
@@ -1518,9 +1381,9 @@ function initContact() {
       return (
         `Hi Md Rakibul Hasan / Zentic Media,\n\n` +
         `Name: ${name}\nContact: ${contact}\n` +
-        `Service: ${service}\nEstimate: ${estimate}\n` +
-        styleLine +
-        (styleUrl ? `Video Link: ${styleUrl}` : "") +
+        `Service: ${service}\nEstimate: ${estimate}` +
+        (styleRef ? `\nReference Style: ${styleRef}` : "") +
+        (styleUrl ? `\nVideo Link: ${styleUrl}` : "") +
         (notes ? `\nProject Details:\n${notes}` : "")
       );
     };
