@@ -1,5 +1,5 @@
 /* =========================================================
-   Md Rakibul Hasan (Zentic Media) — Portfolio
+   Zentic Media — Video Editing & Creative Production Agency
    Edit the CONTENT block below to update videos & contact.
    ========================================================= */
 

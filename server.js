@@ -192,7 +192,7 @@ const server = http.createServer((req, res) => {
   // Redirect legacy subpage paths cleanly to matching sections of the unified portfolio
   const sectionRedirects = {
     '/portfolio': '/#work',
-    '/services': '/#process',
+    '/services': '/#services',
     '/case-studies': '/#process',
     '/about': '/#about',
     '/our-team': '/#about',
