@@ -105,6 +105,14 @@ function getEmbedUrl({ id, drive, fb }) {
   return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 }
 
+function getWatchUrl(item) {
+  if (!item) return "";
+  if (item.fb) return item.fb;
+  if (item.drive) return `https://drive.google.com/file/d/${item.drive}/view`;
+  if (item.id) return `https://youtu.be/${item.id}`;
+  return "";
+}
+
 function getServiceForItem(item, vertical) {
   if (item.niche === "commercial" && !vertical) return "Commercial Video Ads";
   if (item.niche === "realestate") return "YouTube & Documentaries";
@@ -1086,6 +1094,7 @@ function initContact() {
     const stylePreviewCard = $("#stylePreviewCard");
     const styleTitlePreview = $("#styleTitlePreview");
     const styleTagPreview = $("#styleTagPreview");
+    const styleWatchLink = $("#styleWatchLink");
     const styleAutoBadge = $("#styleAutoBadge");
     const serviceEl = $("#briefService");
     const notesEl = $("#briefNotes");
@@ -1182,6 +1191,7 @@ function initContact() {
         if (styleThumb) styleThumb.src = getThumbUrl(found);
         if (styleTitlePreview) styleTitlePreview.textContent = found.title;
         if (styleTagPreview) styleTagPreview.textContent = (found.tag || (found.vertical ? "9:16 Reel" : "16:9 Film")).toUpperCase();
+        if (styleWatchLink) styleWatchLink.href = getWatchUrl(found) || "#";
         if (syncService && serviceEl) {
           const inferred = getServiceForItem(found, found.vertical);
           if (FORMAT_CFG[inferred]) {
@@ -1252,6 +1262,8 @@ function initContact() {
       const contact = $("#briefContact")?.value.trim() || "";
       const chosenStyle = styleSelect?.value.trim() || "";
       const chosenItem = chosenStyle ? findStyleItem(chosenStyle) : null;
+      const styleUrl = getWatchUrl(chosenItem);
+      const styleDriveId = chosenItem?.drive || "";
       const service =
         activeMode === "detailed"
           ? serviceEl?.value || "Video Editing"
@@ -1269,6 +1281,8 @@ function initContact() {
         service,
         estimate: activeMode === "detailed" ? currentEstimate : "",
         styleRef: chosenStyle,
+        styleUrl,
+        styleDriveId,
         notes,
       };
     };
@@ -1280,13 +1294,14 @@ function initContact() {
       status.hidden = false;
     };
 
-    const formatMsg = ({ mode, name, contact, service, estimate, styleRef, notes }) => {
+    const formatMsg = ({ mode, name, contact, service, estimate, styleRef, styleUrl, notes }) => {
       if (mode === "quick") {
         return (
           `Hi Md Rakibul Hasan / Zentic Media,\n\n` +
           `Name: ${name}\nContact: ${contact}\n` +
           `Request: I want an edit like this\n` +
           (styleRef ? `Reference Style: ${styleRef}\n` : "") +
+          (styleUrl ? `Video Link: ${styleUrl}\n` : "") +
           `Service: ${service}` +
           (notes ? `\nNote / Link: ${notes}` : "")
         );
@@ -1296,6 +1311,7 @@ function initContact() {
         `Name: ${name}\nContact: ${contact}\n` +
         `Service: ${service}\nEstimate: ${estimate}` +
         (styleRef ? `\nReference Style: ${styleRef}` : "") +
+        (styleUrl ? `\nVideo Link: ${styleUrl}` : "") +
         (notes ? `\nProject Details:\n${notes}` : "")
       );
     };

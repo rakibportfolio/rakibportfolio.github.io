@@ -16,14 +16,16 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function sendTelegramMessage(text) {
+function sendTelegramMessage(text, replyMarkup = null) {
   return new Promise((resolve, reject) => {
-    const postData = JSON.stringify({
+    const payload = {
       chat_id: TELEGRAM_CHAT_ID,
       text: text,
       parse_mode: 'HTML',
       disable_web_page_preview: false
-    });
+    };
+    if (replyMarkup) payload.reply_markup = replyMarkup;
+    const postData = JSON.stringify(payload);
 
     const options = {
       hostname: 'api.telegram.org',
@@ -63,6 +65,35 @@ function sendTelegramMessage(text) {
     req.write(postData);
     req.end();
   });
+}
+
+async function sendTelegramVideo(filePath, caption, replyMarkup = null) {
+  const fileBuf = fs.readFileSync(filePath);
+  const form = new FormData();
+  form.append('chat_id', TELEGRAM_CHAT_ID);
+  form.append('caption', caption);
+  form.append('parse_mode', 'HTML');
+  form.append('supports_streaming', 'true');
+  if (replyMarkup) form.append('reply_markup', JSON.stringify(replyMarkup));
+  form.append('video', new Blob([fileBuf], { type: 'video/mp4' }), path.basename(filePath));
+
+  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(15000)
+  });
+  const parsed = await res.json();
+  if (!parsed.ok) throw new Error(parsed.description || 'Telegram sendVideo failed');
+  return parsed;
+}
+
+function sanitizeVideoUrl(raw) {
+  const val = (raw || '').trim();
+  if (!val) return '';
+  if (/^https:\/\/(drive\.google\.com|youtu\.be|www\.youtube\.com|www\.facebook\.com)\//i.test(val)) {
+    return val;
+  }
+  return '';
 }
 
 const MIME_TYPES = {
@@ -140,6 +171,10 @@ const server = http.createServer((req, res) => {
         const service = (data.service || 'Video Editing').trim();
         const estimate = (data.estimate || '').trim();
         const styleRef = (data.styleRef || '').trim();
+        const styleUrl = sanitizeVideoUrl(data.styleUrl);
+        const safeDriveId = /^[A-Za-z0-9_-]{15,}$/.test((data.styleDriveId || '').trim())
+          ? data.styleDriveId.trim()
+          : '';
         const notes = (data.notes || '').trim();
         const nowStr = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'short' });
 
@@ -150,14 +185,33 @@ const server = http.createServer((req, res) => {
           `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
           `📞 <b>Contact:</b> ${escapeHtml(contact)}\n` +
           (styleRef ? `🎯 <b>Reference Style:</b> ${escapeHtml(styleRef)}\n` : '') +
+          (styleUrl ? `🔗 <b>Watch Video:</b> ${escapeHtml(styleUrl)}\n` : '') +
           `🎞️ <b>Service:</b> ${escapeHtml(service)}\n` +
           (estimate ? `💵 <b>Estimate:</b> ${escapeHtml(estimate)}\n` : '') +
           (notes ? `\n📝 <b>Project Details:</b>\n${escapeHtml(notes)}\n` : '') +
           `━━━━━━━━━━━━━━━━━━━━\n` +
           `🕒 <i>Received: ${nowStr} (BST)</i>`;
 
+        const replyMarkup = styleUrl
+          ? { inline_keyboard: [[{ text: '🎬 Watch Reference Video', url: styleUrl }]] }
+          : null;
+
         try {
-          await sendTelegramMessage(tgMessage);
+          const previewPath = safeDriveId
+            ? path.join(__dirname, 'assets', 'previews', `${safeDriveId}.mp4`)
+            : '';
+          let sentAsVideo = false;
+          if (previewPath && fs.existsSync(previewPath) && tgMessage.length <= 980) {
+            try {
+              await sendTelegramVideo(previewPath, tgMessage, replyMarkup);
+              sentAsVideo = true;
+            } catch (vidErr) {
+              console.error('Telegram sendVideo fallback to text:', vidErr);
+            }
+          }
+          if (!sentAsVideo) {
+            await sendTelegramMessage(tgMessage, replyMarkup);
+          }
         } catch (tgErr) {
           console.error('Failed to dispatch contact telegram lead:', tgErr);
         }
