@@ -642,6 +642,7 @@ html.venom-engaged, html.venom-engaged * { cursor: none !important; }
 .brief-card h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.04em; }
 .brief-card p { font-size: 15px; color: var(--muted); }
 .brief-field { display: grid; gap: 7px; }
+.brief-field[hidden] { display: none; }
 .brief-field label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
 .brief-field input, .brief-field select, .brief-field textarea {
   width: 100%; padding: 13px 14px; border-radius: 12px; font: inherit; font-size: 15px;
@@ -787,15 +788,65 @@ html.theater-open, html.theater-open body { overflow: hidden; }
   margin-top: 14px; font-size: 13px; color: var(--muted);
 }
 
-/* ============ Interactive Scope & Pricing Calculator ============ */
-.style-ref {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 10px 14px; border-radius: 12px;
-  background: rgba(229, 72, 77, .08); border: 1px solid rgba(229, 72, 77, .35);
-  font-size: 13px; color: var(--cream);
+/* ============ Brief Mode Switcher & Style Picker ============ */
+.brief-modes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
-.style-ref[hidden] { display: none; }
-.style-ref button { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 2px 6px; }
+.brief-mode {
+  text-align: left; padding: 14px 16px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line);
+  display: grid; gap: 4px; transition: border-color .25s, background .25s;
+}
+.brief-mode:hover { border-color: var(--line-2); }
+.brief-mode.is-active {
+  background: rgba(250, 250, 249, .06); border-color: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 249, .2);
+}
+.brief-mode strong { font-size: 14px; font-weight: 600; color: var(--cream); letter-spacing: -0.02em; }
+.brief-mode span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.brief-mode.is-active strong::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); margin-right: 8px; vertical-align: 1px;
+}
+
+.style-picker {
+  padding: 14px; border-radius: 14px;
+  background: var(--bg); border: 1px solid var(--line-2);
+  display: grid; gap: 12px;
+}
+.style-picker__top {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px;
+}
+.style-picker__top label {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint);
+}
+#styleAutoBadge {
+  font-size: 10px; letter-spacing: .1em; color: var(--accent-hi); white-space: nowrap; flex-shrink: 0;
+  padding: 3px 8px; border-radius: 999px; background: rgba(229, 72, 77, .12); border: 1px solid rgba(229, 72, 77, .3);
+}
+.style-preview {
+  display: flex; align-items: center; gap: 12px;
+}
+.style-preview[hidden] { display: none; }
+.style-preview img {
+  width: 72px; height: 42px; object-fit: cover; border-radius: 8px;
+  border: 1px solid var(--line-2); flex-shrink: 0; background: var(--surface);
+}
+.style-preview__info { display: grid; gap: 2px; min-width: 0; }
+.style-preview__info strong {
+  font-size: 14.5px; font-weight: 500; color: var(--cream);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.style-preview__info span { font-size: 11px; color: var(--faint); }
+.style-picker select {
+  width: 100%; padding: 11px 12px; border-radius: 10px; font: inherit; font-size: 14px;
+  background: var(--bg-2); border: 1px solid var(--line); color: var(--text); outline: none;
+}
+.style-picker select:focus { border-color: var(--cream); }
+
+.detailed-panel { display: grid; gap: 16px; }
+.detailed-panel[hidden] { display: none; }
+
 .calc-box {
   padding: 18px; border-radius: var(--r-md);
   background: var(--bg); border: 1px solid var(--line-2);
@@ -820,7 +871,7 @@ html.theater-open, html.theater-open body { overflow: hidden; }
 
 @media (max-width: 900px) { .contact-split { grid-template-columns: 1fr; } }
 @media (max-width: 620px) {
-  .calc-grid { grid-template-columns: 1fr; }
+  .brief-modes, .calc-grid { grid-template-columns: 1fr; }
   .clients-bar__label { border-right: 0; padding-right: 0; width: 100%; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 520px) {

@@ -136,21 +136,23 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'Name and contact are required.' }));
           return;
         }
+        const mode = (data.mode || 'quick').trim();
         const service = (data.service || 'Video Editing').trim();
-        const estimate = (data.estimate || 'Custom quote').trim();
+        const estimate = (data.estimate || '').trim();
         const styleRef = (data.styleRef || '').trim();
-        const notes = (data.notes || 'None').trim();
+        const notes = (data.notes || '').trim();
         const nowStr = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'short' });
 
         const tgMessage =
           `🎬 <b>NEW ZENTIC PROJECT LEAD</b>\n` +
           `━━━━━━━━━━━━━━━━━━━━\n` +
+          `⚡ <b>Mode:</b> ${mode === 'detailed' ? 'Full Brief &amp; Calculator' : 'Quick Style Request ("Want edit like this")'}\n` +
           `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
           `📞 <b>Contact:</b> ${escapeHtml(contact)}\n` +
-          `🎞️ <b>Service:</b> ${escapeHtml(service)}\n` +
-          `💵 <b>Estimate:</b> ${escapeHtml(estimate)}\n` +
           (styleRef ? `🎯 <b>Reference Style:</b> ${escapeHtml(styleRef)}\n` : '') +
-          `\n📝 <b>Project Brief:</b>\n${escapeHtml(notes)}\n` +
+          `🎞️ <b>Service:</b> ${escapeHtml(service)}\n` +
+          (estimate ? `💵 <b>Estimate:</b> ${escapeHtml(estimate)}\n` : '') +
+          (notes ? `\n📝 <b>Project Details:</b>\n${escapeHtml(notes)}\n` : '') +
           `━━━━━━━━━━━━━━━━━━━━\n` +
           `🕒 <i>Received: ${nowStr} (BST)</i>`;
 

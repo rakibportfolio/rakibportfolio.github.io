@@ -130,7 +130,7 @@ function getTheater() {
           <h3 class="theater__title" id="theaterTitle">Project Title</h3>
         </div>
         <div class="theater__controls">
-          <a href="/contact" class="btn btn--light theater__book" id="theaterBook">Book Similar Edit →</a>
+          <a href="/contact" class="btn btn--light theater__book" id="theaterBook">I Want an Edit Like This →</a>
           <button type="button" class="theater__close" id="theaterClose" aria-label="Close video modal">×</button>
         </div>
       </div>
@@ -179,7 +179,7 @@ function getTheater() {
     iframe.loading = "eager";
     frame.appendChild(iframe);
     const service = getServiceForItem(item, vertical);
-    bookEl.href = `/contact?style=${encodeURIComponent(item.title)}&service=${encodeURIComponent(service)}`;
+    bookEl.href = `/contact?style=${encodeURIComponent(item.title)}&service=${encodeURIComponent(service)}&mode=quick`;
     countEl.textContent = `${pad(idx + 1)} / ${pad(items.length)}`;
     prevBtn.disabled = items.length <= 1;
     nextBtn.disabled = items.length <= 1;
@@ -1076,11 +1076,54 @@ function initContact() {
     const status = $("#briefStatus");
     const emailBtn = $("#sendBriefEmail");
     const briefOnlyBtn = $("#submitBriefOnly");
+    const modeQuickBtn = $("#modeQuickBtn");
+    const modeDetailedBtn = $("#modeDetailedBtn");
+    const detailedPanel = $("#detailedPanel");
+    const quickNoteWrap = $("#quickNoteWrap");
+    const quickNoteEl = $("#briefQuickNote");
+    const styleSelect = $("#briefStyleSelect");
+    const styleThumb = $("#styleThumb");
+    const stylePreviewCard = $("#stylePreviewCard");
+    const styleTitlePreview = $("#styleTitlePreview");
+    const styleTagPreview = $("#styleTagPreview");
+    const styleAutoBadge = $("#styleAutoBadge");
     const serviceEl = $("#briefService");
     const notesEl = $("#briefNotes");
-    const styleWrap = $("#styleRefWrap");
-    const styleNameEl = $("#styleRefName");
-    const styleClear = $("#styleRefClear");
+
+    // Build lookup list of all 32 portfolio videos for the visual style picker
+    const ALL_STYLES = [
+      ...CONTENT.longForm.map((v) => ({ ...v, vertical: false })),
+      ...CONTENT.shorts.map((v) => ({ tag: "9:16 Reel", ...v, vertical: true })),
+    ];
+    const findStyleItem = (title) => ALL_STYLES.find((s) => s.title === title);
+    const getThumbUrl = (s) =>
+      s.thumb ||
+      (s.drive
+        ? `assets/thumbs/${s.drive}.webp`
+        : `https://img.youtube.com/vi/${s.id}/hqdefault.jpg`);
+
+    if (styleSelect) {
+      const mkOpt = (v) => {
+        const o = document.createElement("option");
+        o.value = v.title;
+        o.textContent = `${v.title} (${(v.tag || "9:16").split("·")[0].trim()})`;
+        return o;
+      };
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = "Custom style (no portfolio reference)";
+      styleSelect.appendChild(noneOpt);
+
+      const grpLong = document.createElement("optgroup");
+      grpLong.label = "Long Form (16:9)";
+      CONTENT.longForm.forEach((v) => grpLong.appendChild(mkOpt(v)));
+      styleSelect.appendChild(grpLong);
+
+      const grpShort = document.createElement("optgroup");
+      grpShort.label = "Short Form (9:16 & 3:4)";
+      CONTENT.shorts.forEach((v) => grpShort.appendChild(mkOpt({ tag: "9:16", ...v })));
+      styleSelect.appendChild(grpShort);
+    }
 
     // Scope & Price Calculator
     const calcFormat = $("#calcFormat");
@@ -1101,7 +1144,7 @@ function initContact() {
     const DEPTH_MULT = { clean: 1, motion: 1.35, custom: 1.7 };
     const SPEED_MULT = { standard: 1, express: 1.25 };
 
-    let currentEstimate = "Custom quote";
+    let currentEstimate = "$170–$265 USD (4-Video Pack · 10% off)";
     const updateEstimate = (syncService = false) => {
       if (!calcFormat || !calcPriceEl) return;
       const fmt = calcFormat.value;
@@ -1131,46 +1174,131 @@ function initContact() {
       }
     }
 
-    // URL pre-fill from Theater "Book Similar Edit"
+    const syncStylePreview = (syncService = true) => {
+      const selectedTitle = styleSelect?.value || "";
+      const found = findStyleItem(selectedTitle);
+      if (found) {
+        if (stylePreviewCard) stylePreviewCard.hidden = false;
+        if (styleThumb) styleThumb.src = getThumbUrl(found);
+        if (styleTitlePreview) styleTitlePreview.textContent = found.title;
+        if (styleTagPreview) styleTagPreview.textContent = (found.tag || (found.vertical ? "9:16 Reel" : "16:9 Film")).toUpperCase();
+        if (syncService && serviceEl) {
+          const inferred = getServiceForItem(found, found.vertical);
+          if (FORMAT_CFG[inferred]) {
+            serviceEl.value = inferred;
+            if (calcFormat) calcFormat.value = inferred;
+            updateEstimate(false);
+          }
+        }
+      } else if (stylePreviewCard) {
+        stylePreviewCard.hidden = true;
+      }
+    };
+
+    // Two-Mode Toggle: Quick Style Request (default) vs Detailed Brief Box
+    let activeMode = "quick";
+    const setMode = (mode) => {
+      activeMode = mode === "detailed" ? "detailed" : "quick";
+      const isDetailed = activeMode === "detailed";
+      if (modeQuickBtn) {
+        modeQuickBtn.classList.toggle("is-active", !isDetailed);
+        modeQuickBtn.setAttribute("aria-selected", String(!isDetailed));
+      }
+      if (modeDetailedBtn) {
+        modeDetailedBtn.classList.toggle("is-active", isDetailed);
+        modeDetailedBtn.setAttribute("aria-selected", String(isDetailed));
+      }
+      if (detailedPanel) detailedPanel.hidden = !isDetailed;
+      if (quickNoteWrap) quickNoteWrap.hidden = isDetailed;
+      // Ensure Quick Mode always has a concrete style chosen by default
+      if (!isDetailed && styleSelect && !styleSelect.value && ALL_STYLES.length) {
+        styleSelect.value = ALL_STYLES[0].title;
+        syncStylePreview(false);
+      }
+    };
+
+    if (modeQuickBtn) modeQuickBtn.addEventListener("click", () => setMode("quick"));
+    if (modeDetailedBtn) modeDetailedBtn.addEventListener("click", () => setMode("detailed"));
+    if (styleSelect) {
+      styleSelect.addEventListener("change", () => {
+        if (styleAutoBadge) styleAutoBadge.textContent = "SELECTED STYLE";
+        syncStylePreview(true);
+      });
+    }
+
+    // URL pre-fill when coming from a portfolio card ("I Want an Edit Like This →")
     const params = new URLSearchParams(window.location.search);
-    let activeStyleRef = params.get("style")?.trim() || "";
+    const paramStyle = params.get("style")?.trim() || "";
     const reqService = params.get("service")?.trim() || "";
+    const reqMode = params.get("mode")?.trim() || "quick";
+
+    if (styleSelect) {
+      const matched = paramStyle ? findStyleItem(paramStyle) : ALL_STYLES[0];
+      styleSelect.value = matched ? matched.title : ALL_STYLES[0]?.title || "";
+      if (styleAutoBadge) {
+        styleAutoBadge.textContent = paramStyle ? "MATCHED FROM PORTFOLIO" : "DEFAULT SELECTED";
+      }
+    }
     if (reqService && serviceEl && FORMAT_CFG[reqService]) {
       serviceEl.value = reqService;
       if (calcFormat) calcFormat.value = reqService;
     }
-    if (activeStyleRef && styleWrap && styleNameEl) {
-      styleNameEl.textContent = activeStyleRef;
-      styleWrap.hidden = false;
-      if (notesEl && !notesEl.value.trim()) {
-        notesEl.value = `I'd like an edit styled like "${activeStyleRef}". Footage details: `;
-      }
-    }
-    if (styleClear) {
-      styleClear.addEventListener("click", () => {
-        activeStyleRef = "";
-        if (styleWrap) styleWrap.hidden = true;
-      });
-    }
+    syncStylePreview(!reqService);
     updateEstimate(false);
+    setMode(reqMode === "detailed" ? "detailed" : "quick");
 
     const buildBrief = () => {
       const name = $("#briefName")?.value.trim() || "";
       const contact = $("#briefContact")?.value.trim() || "";
-      const service = serviceEl?.value || "Video Editing";
-      const notes = notesEl?.value.trim() || "";
-      return { name, contact, service, estimate: currentEstimate, styleRef: activeStyleRef, notes };
+      const chosenStyle = styleSelect?.value.trim() || "";
+      const chosenItem = chosenStyle ? findStyleItem(chosenStyle) : null;
+      const service =
+        activeMode === "detailed"
+          ? serviceEl?.value || "Video Editing"
+          : chosenItem
+          ? getServiceForItem(chosenItem, chosenItem.vertical)
+          : serviceEl?.value || "Video Editing";
+      const notes =
+        activeMode === "detailed"
+          ? notesEl?.value.trim() || ""
+          : quickNoteEl?.value.trim() || "";
+      return {
+        mode: activeMode,
+        name,
+        contact,
+        service,
+        estimate: activeMode === "detailed" ? currentEstimate : "",
+        styleRef: chosenStyle,
+        notes,
+      };
     };
+
     const showStatus = (msg, ok = false) => {
       if (!status) return;
       status.textContent = msg;
       status.classList.toggle("is-error", !ok);
       status.hidden = false;
     };
-    const formatMsg = ({ name, contact, service, estimate, styleRef, notes }) =>
-      `Hi Md Rakibul Hasan / Zentic Media,\n\nName: ${name}\nContact: ${contact}\nService: ${service}\nEstimate: ${estimate}` +
-      (styleRef ? `\nReference Style: ${styleRef}` : "") +
-      `\nProject Details:\n${notes}`;
+
+    const formatMsg = ({ mode, name, contact, service, estimate, styleRef, notes }) => {
+      if (mode === "quick") {
+        return (
+          `Hi Md Rakibul Hasan / Zentic Media,\n\n` +
+          `Name: ${name}\nContact: ${contact}\n` +
+          `Request: I want an edit like this\n` +
+          (styleRef ? `Reference Style: ${styleRef}\n` : "") +
+          `Service: ${service}` +
+          (notes ? `\nNote / Link: ${notes}` : "")
+        );
+      }
+      return (
+        `Hi Md Rakibul Hasan / Zentic Media,\n\n` +
+        `Name: ${name}\nContact: ${contact}\n` +
+        `Service: ${service}\nEstimate: ${estimate}` +
+        (styleRef ? `\nReference Style: ${styleRef}` : "") +
+        (notes ? `\nProject Details:\n${notes}` : "")
+      );
+    };
 
     const sendLeadApi = (payload, keepalive = false) =>
       fetch("/api/contact", {

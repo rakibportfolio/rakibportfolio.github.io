@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
 
@@ -111,65 +111,113 @@
         </div>
       </div>
 
-      <!-- Clean Project Brief Form -->
+      <!-- Clean Project Brief Form (Two Modes: Quick Style Request vs Full Details) -->
       <form class="brief-card" id="contactForm" novalidate>
         <div>
-          <p class="eyebrow" style="margin-bottom: 10px;">Scope calculator &amp; brief</p>
+          <p class="eyebrow" style="margin-bottom: 10px;">Start a project</p>
           <h2>Tell us what you’re making.</h2>
-          <p style="margin-top: 8px;">Estimate your production range instantly, then submit directly to our studio desk.</p>
+          <p style="margin-top: 8px;">Pick a reference edit for a quick quote, or open the full details box with our budget calculator.</p>
         </div>
 
-        <div class="style-ref" id="styleRefWrap" hidden>
-          <span>Reference style: <strong id="styleRefName"></strong></span>
-          <button type="button" id="styleRefClear" aria-label="Clear reference style">✕</button>
+        <!-- Option Selector: Quick Style (default) vs Full Details -->
+        <div class="brief-modes" role="tablist" aria-label="Choose brief type">
+          <button type="button" class="brief-mode is-active" id="modeQuickBtn" data-mode="quick" role="tab" aria-selected="true">
+            <strong>I want an edit like this</strong>
+            <span>Pick a reference style · fast 30s request</span>
+          </button>
+          <button type="button" class="brief-mode" id="modeDetailedBtn" data-mode="detailed" role="tab" aria-selected="false">
+            <strong>Full details &amp; calculator</strong>
+            <span>Custom specs, budget &amp; footage link</span>
+          </button>
         </div>
 
-        <div class="calc-box" aria-label="Project Scope and Pricing Estimator">
-          <div class="calc-box__head">
-            <span class="calc-box__title">Interactive Scope Estimator</span>
-            <span class="mono" style="font-size:11px; color:var(--faint);">Instant Studio Quote</span>
+        <!-- Visual Reference Style Picker (Automatically selected in Quick Mode) -->
+        <div class="style-picker" id="stylePickerWrap">
+          <div class="style-picker__top">
+            <label for="briefStyleSelect">Selected reference video</label>
+            <span class="mono" id="styleAutoBadge">AUTO-SELECTED</span>
           </div>
-          <div class="calc-grid">
-            <div class="calc-field">
-              <label for="calcFormat">Video Format</label>
-              <select id="calcFormat">
-                <option value="Short-Form Video Editing">Short-Form Reel (9:16)</option>
-                <option value="YouTube &amp; Documentaries">YouTube / Documentary (16:9)</option>
-                <option value="SaaS &amp; Product Promos">SaaS &amp; Product Promo</option>
-                <option value="Commercial Video Ads">Commercial / Real Estate Ad</option>
-                <option value="Sound &amp; Color Grading">Sound &amp; Color Grading</option>
-              </select>
-            </div>
-            <div class="calc-field">
-              <label for="calcQty">Volume</label>
-              <select id="calcQty">
-                <option value="1">Single Edit (1×)</option>
-                <option value="4" selected>Sprint Pack (4× · 10% off)</option>
-                <option value="12">Monthly Retainer (12× · 20% off)</option>
-              </select>
-            </div>
-            <div class="calc-field">
-              <label for="calcDepth">Motion &amp; Polish</label>
-              <select id="calcDepth">
-                <option value="clean">Clean Cut &amp; Captions</option>
-                <option value="motion" selected>3D Motion Graphics + SFX</option>
-                <option value="custom">Full Creative + Custom AE Rig</option>
-              </select>
-            </div>
-            <div class="calc-field">
-              <label for="calcSpeed">Turnaround</label>
-              <select id="calcSpeed">
-                <option value="standard" selected>Standard (48h)</option>
-                <option value="express">Priority Express (24h)</option>
-              </select>
+          <div class="style-preview" id="stylePreviewCard">
+            <img id="styleThumb" src="assets/thumbs/1NOOaaywwCjdtm4DMEakxKUZeLyUGcj-l.webp" alt="" loading="lazy" />
+            <div class="style-preview__info">
+              <strong id="styleTitlePreview">PitbullTax Software Ad</strong>
+              <span class="mono" id="styleTagPreview">US Commercial · 16:9</span>
             </div>
           </div>
-          <div class="calc-result">
-            <div>
-              <span class="mono" style="font-size:10.5px; color:var(--faint); display:block;">ESTIMATED BUDGET</span>
-              <span class="calc-price" id="calcPrice">$170 – $265</span>
+          <select id="briefStyleSelect" name="styleRef" aria-label="Select reference style from Zentic portfolio"></select>
+        </div>
+
+        <!-- Quick Mode: Optional One-Line Note -->
+        <div class="brief-field" id="quickNoteWrap">
+          <label for="briefQuickNote">Quick note or footage link <span style="opacity:.6;">(Optional)</span></label>
+          <input id="briefQuickNote" type="text" placeholder="Optional: share raw footage link or exact tweaks you want..." />
+        </div>
+
+        <!-- Detailed Mode Box: Scope Estimator + Service + Full Project Notes -->
+        <div class="detailed-panel" id="detailedPanel" hidden>
+          <div class="calc-box" aria-label="Project Scope and Pricing Estimator">
+            <div class="calc-box__head">
+              <span class="calc-box__title">Interactive Scope Estimator</span>
+              <span class="mono" style="font-size:11px; color:var(--faint);">Instant Studio Quote</span>
             </div>
-            <span class="calc-note" id="calcNote">4-Video Pack · 10% off · 48h Delivery</span>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="calcFormat">Video Format</label>
+                <select id="calcFormat">
+                  <option value="Short-Form Video Editing">Short-Form Reel (9:16)</option>
+                  <option value="YouTube &amp; Documentaries">YouTube / Documentary (16:9)</option>
+                  <option value="SaaS &amp; Product Promos">SaaS &amp; Product Promo</option>
+                  <option value="Commercial Video Ads">Commercial / Real Estate Ad</option>
+                  <option value="Sound &amp; Color Grading">Sound &amp; Color Grading</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calcQty">Volume</label>
+                <select id="calcQty">
+                  <option value="1">Single Edit (1×)</option>
+                  <option value="4" selected>Sprint Pack (4× · 10% off)</option>
+                  <option value="12">Monthly Retainer (12× · 20% off)</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calcDepth">Motion &amp; Polish</label>
+                <select id="calcDepth">
+                  <option value="clean">Clean Cut &amp; Captions</option>
+                  <option value="motion" selected>3D Motion Graphics + SFX</option>
+                  <option value="custom">Full Creative + Custom AE Rig</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calcSpeed">Turnaround</label>
+                <select id="calcSpeed">
+                  <option value="standard" selected>Standard (48h)</option>
+                  <option value="express">Priority Express (24h)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-result">
+              <div>
+                <span class="mono" style="font-size:10.5px; color:var(--faint); display:block;">ESTIMATED BUDGET</span>
+                <span class="calc-price" id="calcPrice">$170 – $265</span>
+              </div>
+              <span class="calc-note" id="calcNote">4-Video Pack · 10% off · 48h Delivery</span>
+            </div>
+          </div>
+
+          <div class="brief-field">
+            <label for="briefService">Service Needed</label>
+            <select id="briefService" name="service">
+              <option value="Short-Form Video Editing">Short-Form Video Editing (Reels / Shorts)</option>
+              <option value="YouTube &amp; Documentaries">YouTube &amp; Documentaries</option>
+              <option value="SaaS &amp; Product Promos">SaaS &amp; Product Promos</option>
+              <option value="Commercial Video Ads">Commercial Video Ads</option>
+              <option value="Sound &amp; Color Grading">Sound &amp; Color Grading</option>
+            </select>
+          </div>
+
+          <div class="brief-field">
+            <label for="briefNotes">Project Details &amp; Reference Link</label>
+            <textarea id="briefNotes" name="notes" placeholder="Describe video length, pacing, target platform, deadline, or paste your Google Drive footage link..."></textarea>
           </div>
         </div>
 
@@ -181,22 +229,6 @@
         <div class="brief-field">
           <label for="briefContact">WhatsApp or Email</label>
           <input id="briefContact" name="contact" type="text" placeholder="e.g. +880 17... or you@brand.com" required />
-        </div>
-
-        <div class="brief-field">
-          <label for="briefService">Service Needed</label>
-          <select id="briefService" name="service">
-            <option value="Short-Form Video Editing">Short-Form Video Editing (Reels / Shorts)</option>
-            <option value="YouTube &amp; Documentaries">YouTube &amp; Documentaries</option>
-            <option value="SaaS &amp; Product Promos">SaaS &amp; Product Promos</option>
-            <option value="Commercial Video Ads">Commercial Video Ads</option>
-            <option value="Sound &amp; Color Grading">Sound &amp; Color Grading</option>
-          </select>
-        </div>
-
-        <div class="brief-field">
-          <label for="briefNotes">Project Details &amp; Reference Link</label>
-          <textarea id="briefNotes" name="notes" placeholder="Share video length, deadline, style references, or Google Drive link..."></textarea>
         </div>
 
         <p class="brief-status" id="briefStatus" hidden></p>
@@ -227,6 +259,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
