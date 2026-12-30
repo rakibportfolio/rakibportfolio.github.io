@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -177,6 +177,18 @@
           <p class="lead">Promotional campaigns and brand films engineered to convert, plus high-retention short-form built to stop the scroll.</p>
         </div>
         <a href="/portfolio" class="btn btn--ghost magnetic">View Portfolio Page →</a>
+      </div>
+
+      <div class="clients-bar reveal" aria-label="Featured client brands">
+        <span class="clients-bar__label">Trusted by</span>
+        <div class="clients-bar__list">
+          <span>PitbullTax Software</span>
+          <span>United Car Wash</span>
+          <span>Sunamganj Land Agency</span>
+          <span>Americart</span>
+          <span>Glam Room</span>
+          <span>Astra Apparel</span>
+        </div>
       </div>
 
       <div class="block reveal" id="showreelBlock" hidden>
@@ -312,6 +324,38 @@
       </div>
     </section>
 
+    <!-- RAW VS FINAL COLOR & GRADE COMPARISON -->
+    <section class="section" id="compare">
+      <div class="compare__head reveal">
+        <div>
+          <p class="eyebrow">Color &amp; Finish · Before / After</p>
+          <h2>Raw camera footage to finished grade.</h2>
+          <p class="lead">Drag the slider across real client frames to inspect skin tone recovery, contrast shaping and cinema LUT grading.</p>
+        </div>
+        <div class="compare-tabs" role="group" aria-label="Select comparison project">
+          <button type="button" class="compare-tab is-active" data-preset="sa">Sunamganj Aerial</button>
+          <button type="button" class="compare-tab" data-preset="re">4K Real Estate</button>
+          <button type="button" class="compare-tab" data-preset="pt">US Studio Shoot</button>
+        </div>
+      </div>
+
+      <div class="compare-stage reveal" id="compareStage" role="slider" tabindex="0" aria-label="Raw versus final grade comparison slider" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50" data-cursor="drag">
+        <img id="compareFinalImg" src="assets/compare/sa-final.webp" alt="Final Lumetri graded video frame" draggable="false" loading="lazy" decoding="async" />
+        <div class="compare-stage__raw">
+          <img id="compareRawImg" src="assets/compare/sa-raw.webp" alt="Ungraded flat log camera footage" draggable="false" loading="lazy" decoding="async" />
+        </div>
+        <span class="compare-badge compare-badge--raw">Raw Camera Log</span>
+        <span class="compare-badge compare-badge--final">Zentic Final Grade</span>
+        <div class="compare-divider" aria-hidden="true">
+          <div class="compare-handle">↔</div>
+        </div>
+      </div>
+      <div class="compare-caption reveal">
+        <span id="compareCaption">Sunamganj Aerial — Flat camera log graded into crisp cinema contrast &amp; sky depth</span>
+        <span class="mono">PREMIERE PRO LUMETRI · REC.709</span>
+      </div>
+    </section>
+
     <!-- STUDIO / ABOUT with Interactive Zentic Emblem VFX Reveal -->
     <section class="section about" id="about">
       <div class="about__photo reveal" id="spidey" data-cursor="spidey">
@@ -426,6 +470,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

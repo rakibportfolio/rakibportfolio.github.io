@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -114,9 +114,63 @@
       <!-- Clean Project Brief Form -->
       <form class="brief-card" id="contactForm" novalidate>
         <div>
-          <p class="eyebrow" style="margin-bottom: 10px;">Quick project brief</p>
+          <p class="eyebrow" style="margin-bottom: 10px;">Scope calculator &amp; brief</p>
           <h2>Tell us what you’re making.</h2>
-          <p style="margin-top: 8px;">Share a few details and send directly to our production desk on WhatsApp or Email.</p>
+          <p style="margin-top: 8px;">Estimate your production range instantly, then submit directly to our studio desk.</p>
+        </div>
+
+        <div class="style-ref" id="styleRefWrap" hidden>
+          <span>Reference style: <strong id="styleRefName"></strong></span>
+          <button type="button" id="styleRefClear" aria-label="Clear reference style">✕</button>
+        </div>
+
+        <div class="calc-box" aria-label="Project Scope and Pricing Estimator">
+          <div class="calc-box__head">
+            <span class="calc-box__title">Interactive Scope Estimator</span>
+            <span class="mono" style="font-size:11px; color:var(--faint);">Instant Studio Quote</span>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calcFormat">Video Format</label>
+              <select id="calcFormat">
+                <option value="Short-Form Video Editing">Short-Form Reel (9:16)</option>
+                <option value="YouTube &amp; Documentaries">YouTube / Documentary (16:9)</option>
+                <option value="SaaS &amp; Product Promos">SaaS &amp; Product Promo</option>
+                <option value="Commercial Video Ads">Commercial / Real Estate Ad</option>
+                <option value="Sound &amp; Color Grading">Sound &amp; Color Grading</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calcQty">Volume</label>
+              <select id="calcQty">
+                <option value="1">Single Edit (1×)</option>
+                <option value="4" selected>Sprint Pack (4× · 10% off)</option>
+                <option value="12">Monthly Retainer (12× · 20% off)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calcDepth">Motion &amp; Polish</label>
+              <select id="calcDepth">
+                <option value="clean">Clean Cut &amp; Captions</option>
+                <option value="motion" selected>3D Motion Graphics + SFX</option>
+                <option value="custom">Full Creative + Custom AE Rig</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calcSpeed">Turnaround</label>
+              <select id="calcSpeed">
+                <option value="standard" selected>Standard (48h)</option>
+                <option value="express">Priority Express (24h)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div>
+              <span class="mono" style="font-size:10.5px; color:var(--faint); display:block;">ESTIMATED BUDGET</span>
+              <span class="calc-price" id="calcPrice">$170 – $265</span>
+            </div>
+            <span class="calc-note" id="calcNote">4-Video Pack · 10% off · 48h Delivery</span>
+          </div>
         </div>
 
         <div class="brief-field">
@@ -148,7 +202,8 @@
         <p class="brief-status" id="briefStatus" hidden></p>
 
         <div class="brief-actions">
-          <button type="submit" class="btn btn--light">Send via WhatsApp →</button>
+          <button type="submit" class="btn btn--light">Submit &amp; Chat on WhatsApp →</button>
+          <button type="button" class="btn btn--ghost" id="submitBriefOnly">Submit Brief Only</button>
           <button type="button" class="btn btn--ghost" id="sendBriefEmail">Send via Email</button>
         </div>
       </form>
@@ -172,6 +227,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

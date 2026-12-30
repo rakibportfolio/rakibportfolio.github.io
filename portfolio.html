@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
 
@@ -58,6 +58,19 @@
         <button type="button" class="filter-btn" data-filter="long">Long Form 16:9 (7)</button>
         <button type="button" class="filter-btn" data-filter="short">Short Form 9:16 (25)</button>
       </div>
+
+      <div class="niche-bar" role="group" aria-label="Filter videos by industry niche">
+        <button type="button" class="niche-btn is-active" data-niche="all">All Niches</button>
+        <button type="button" class="niche-btn" data-niche="commercial">Commercial &amp; SaaS</button>
+        <button type="button" class="niche-btn" data-niche="realestate">Real Estate &amp; Aerial</button>
+        <button type="button" class="niche-btn" data-niche="ecommerce">E-Commerce &amp; Motion</button>
+        <button type="button" class="niche-btn" data-niche="bangla">Bangla Promo</button>
+      </div>
+
+      <div class="filter-meta mono">
+        <span id="filterCount">Showing 32 of 32 edits</span>
+        <span>Hover flagged cards for 3s preview · Click any card for Theater Mode</span>
+      </div>
     </section>
 
     <section class="section" style="padding-top: 24px;">
@@ -75,6 +88,11 @@
           <span class="mono">9:16 &amp; 3:4 · Reels, Shorts &amp; Social Ads</span>
         </div>
         <div class="pf-grid--short shorts" id="portfolioShortGrid"></div>
+      </div>
+
+      <div class="pf-empty" id="pfEmpty" hidden>
+        <p>No edits match this combination of format and industry niche yet.</p>
+        <button type="button" class="btn btn--ghost" id="pfResetBtn">Reset Filters</button>
       </div>
     </section>
 
@@ -107,6 +125,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

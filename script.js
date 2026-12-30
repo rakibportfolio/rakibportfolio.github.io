@@ -11,64 +11,75 @@ const CONTENT = {
       drive: "1NOOaaywwCjdtm4DMEakxKUZeLyUGcj-l",
       title: "PitbullTax Software Ad",
       tag: "US Commercial · 16:9",
+      niche: "commercial",
+      preview: true,
     },
     {
       drive: "1aIvxK7xSFSLfLyn2BtAbaX9p4wkElirk",
       title: "Real Estate Showcase I",
       tag: "4K Real Estate · 16:9",
+      niche: "realestate",
+      preview: true,
     },
     {
       drive: "1dkaonwmZqWAHscN2wclUNKi1wc8kyZlB",
       title: "Real Estate Showcase II",
       tag: "4K Real Estate · 16:9",
+      niche: "realestate",
     },
     {
       drive: "12mSVQj5MTYUvDu7h__Yhq4aBBskCfrzi",
       title: "Sunamganj Land Agency I",
       tag: "Aerial Promo · 16:9",
+      niche: "realestate",
+      preview: true,
     },
     {
       drive: "1bHn3wGJtjzPBx9xvXTXgEnkE9TluN1eG",
       title: "Sunamganj Land Agency II",
       tag: "Aerial Film · 16:9",
+      niche: "realestate",
     },
     {
       drive: "1I3312UmixbZll6h-E11WOFYU0KBw3eUk",
-      title: "Cinematic Studio Edit",
-      tag: "Motion & Cut · 16:9",
+      title: "Commercial Property Ad",
+      tag: "Real Estate · 16:9",
+      niche: "realestate",
+      preview: true,
     },
     {
       id: "9htGN34HT3g",
       title: "High-Impact Brand Ad",
       tag: "Commercial · 16:9",
+      niche: "commercial",
     },
   ],
   shorts: [
-    { drive: "1KGWQSWdX_WcsdPR0DSgu2AWFevzO0A87", title: "Glam Room Brand Reel", tag: "Agency · 9:16" },
-    { drive: "1pQLYJI6H55MH_CYxZIXdxymKeYtxbyBI", title: "Student Visa Campaign", tag: "Commercial · 9:16" },
-    { drive: "1TxR845-Bme-7VCIoR2_F0D-LjL00ga0j", title: "Americart Product Ad", tag: "E-Com · 3:4" },
-    { drive: "1Hmtzn6NR5wXZHfnkG15KXIHg9_uDiiPd", title: "Astra 20s Apparel Ad", tag: "Apparel · 3:4" },
-    { drive: "1GaswCe7SLz7-GZzbfeXR3g74MT5iL8ex", title: "Editorial Lifestyle Cut", tag: "Fashion · 9:16" },
-    { drive: "1EgeVsqJdSgMq-uD5qXpHpjrHrrsLhE49", title: "Creative Brand Promo 01", tag: "Motion · 9:16" },
-    { drive: "1fK46WHhuNGCwEYR4DvOHmRz_zwAf2Ozt", title: "Creative Brand Promo 02", tag: "Motion · 9:16" },
-    { drive: "1opGqdTP-IbIYHl5lhkgjiFvzDVbV2dqk", title: "Creative Brand Promo 03", tag: "Motion · 9:16" },
-    { drive: "189a6p1QX1ya-4sFLE8tsPqbT6N3TKXDI", title: "United Car Wash · Benefits", tag: "Ad Edit · 9:16" },
-    { drive: "1A7y2MLLLPPLAdqQsu3ui3dyTSFQuiiIL", title: "United Car Wash · Location", tag: "Ad Edit · 9:16" },
-    { drive: "1qjCN5LmpPi-4JJ06sg912nlO4zobqyxn", title: "United Car Wash · Offer", tag: "Ad Edit · 9:16" },
-    { drive: "1yySfxkiV-B3OVnFnFEDwCRU4dnZg4Y_q", title: "United Car Wash · Price", tag: "Ad Edit · 9:16" },
-    { drive: "1UkF_E68vGVfN2fkc6y0itCpNilMz1VPS", title: "United Car Wash · Remodel", tag: "Story · 9:16" },
-    { id: "64a3iZGTxck", title: "Bangla Promo Reel 01" },
-    { id: "s95dHcnrCB4", title: "Dynamic Hook Short" },
-    { id: "lb9fAv15qq0", title: "Kinetic Storytelling" },
-    { id: "o4ojNoYg18Q", title: "Brand Commercial Cut" },
-    { id: "KV_BNm26toQ", title: "Vertical Motion Edit" },
-    { id: "9xsIvd7V37Q", title: "Color & Retention Reel" },
-    { id: "SB_q0bsxiXs", title: "3s Retention Hook" },
-    { id: "Zh_E8NwuK7w", title: "Kinetic Captions" },
-    { id: "U9X5O_1PfrY", title: "Fast-Cut Motion Reel" },
-    { id: "tNnOzQMEmmg", title: "Direct-Response Ad" },
-    { id: "JySj-Hs28-4", title: "Bangla Promo Short" },
-    { id: "Gv3dhiOLS80", title: "Story Hook Reel" },
+    { drive: "1KGWQSWdX_WcsdPR0DSgu2AWFevzO0A87", title: "Glam Room Brand Reel", tag: "Agency · 9:16", niche: "commercial", preview: true },
+    { drive: "1pQLYJI6H55MH_CYxZIXdxymKeYtxbyBI", title: "Student Visa Campaign", tag: "Commercial · 9:16", niche: "commercial", preview: true },
+    { drive: "1TxR845-Bme-7VCIoR2_F0D-LjL00ga0j", title: "Americart Product Ad", tag: "E-Com · 3:4", niche: "ecommerce", preview: true },
+    { drive: "1Hmtzn6NR5wXZHfnkG15KXIHg9_uDiiPd", title: "Astra 20s Apparel Ad", tag: "Apparel · 3:4", niche: "ecommerce", preview: true },
+    { drive: "1GaswCe7SLz7-GZzbfeXR3g74MT5iL8ex", title: "Editorial Lifestyle Cut", tag: "Fashion · 9:16", niche: "ecommerce" },
+    { drive: "1EgeVsqJdSgMq-uD5qXpHpjrHrrsLhE49", title: "Creative Brand Promo 01", tag: "Motion · 9:16", niche: "ecommerce" },
+    { drive: "1fK46WHhuNGCwEYR4DvOHmRz_zwAf2Ozt", title: "Creative Brand Promo 02", tag: "Motion · 9:16", niche: "ecommerce", preview: true },
+    { drive: "1opGqdTP-IbIYHl5lhkgjiFvzDVbV2dqk", title: "Creative Brand Promo 03", tag: "Motion · 9:16", niche: "ecommerce", preview: true },
+    { drive: "189a6p1QX1ya-4sFLE8tsPqbT6N3TKXDI", title: "United Car Wash · Benefits", tag: "Ad Edit · 9:16", niche: "commercial" },
+    { drive: "1A7y2MLLLPPLAdqQsu3ui3dyTSFQuiiIL", title: "United Car Wash · Location", tag: "Ad Edit · 9:16", niche: "commercial" },
+    { drive: "1qjCN5LmpPi-4JJ06sg912nlO4zobqyxn", title: "United Car Wash · Offer", tag: "Ad Edit · 9:16", niche: "commercial", preview: true },
+    { drive: "1yySfxkiV-B3OVnFnFEDwCRU4dnZg4Y_q", title: "United Car Wash · Price", tag: "Ad Edit · 9:16", niche: "commercial" },
+    { drive: "1UkF_E68vGVfN2fkc6y0itCpNilMz1VPS", title: "United Car Wash · Remodel", tag: "Story · 9:16", niche: "commercial" },
+    { id: "64a3iZGTxck", title: "Bangla Promo Reel 01", niche: "bangla" },
+    { id: "s95dHcnrCB4", title: "Dynamic Hook Short", niche: "ecommerce" },
+    { id: "lb9fAv15qq0", title: "Kinetic Storytelling", niche: "ecommerce" },
+    { id: "o4ojNoYg18Q", title: "Brand Commercial Cut", niche: "commercial" },
+    { id: "KV_BNm26toQ", title: "Vertical Motion Edit", niche: "ecommerce" },
+    { id: "9xsIvd7V37Q", title: "Color & Retention Reel", niche: "ecommerce" },
+    { id: "SB_q0bsxiXs", title: "3s Retention Hook", niche: "bangla" },
+    { id: "Zh_E8NwuK7w", title: "Kinetic Captions", niche: "bangla" },
+    { id: "U9X5O_1PfrY", title: "Fast-Cut Motion Reel", niche: "ecommerce" },
+    { id: "tNnOzQMEmmg", title: "Direct-Response Ad", niche: "commercial" },
+    { id: "JySj-Hs28-4", title: "Bangla Promo Short", niche: "bangla" },
+    { id: "Gv3dhiOLS80", title: "Story Hook Reel", niche: "bangla" },
   ],
 };
 
@@ -85,11 +96,145 @@ const pad = (n) => String(Math.floor(n)).padStart(2, "0");
 const timecode = (sec, fps = 30) =>
   `${pad(sec / 3600)}:${pad((sec / 60) % 60)}:${pad(sec % 60)}:${pad((sec % 1) * fps)}`;
 
+/* ---------------- Cinema Lightbox Theater ---------------- */
+function getEmbedUrl({ id, drive, fb }) {
+  if (fb) {
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fb)}&show_text=false&autoplay=true`;
+  }
+  if (drive) return `https://drive.google.com/file/d/${drive}/preview`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+}
+
+function getServiceForItem(item, vertical) {
+  if (item.niche === "commercial" && !vertical) return "Commercial Video Ads";
+  if (item.niche === "realestate") return "YouTube & Documentaries";
+  if (vertical) return "Short-Form Video Editing";
+  return "SaaS & Product Promos";
+}
+
+let theaterCtrl = null;
+function getTheater() {
+  if (theaterCtrl) return theaterCtrl;
+  const el = document.createElement("div");
+  el.className = "theater";
+  el.id = "theater";
+  el.hidden = true;
+  el.setAttribute("aria-hidden", "true");
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.innerHTML = `
+    <div class="theater__dialog">
+      <div class="theater__head">
+        <div class="theater__info">
+          <div class="theater__eyebrow"><i></i><span id="theaterTag">ZENTIC STUDIO</span></div>
+          <h3 class="theater__title" id="theaterTitle">Project Title</h3>
+        </div>
+        <div class="theater__controls">
+          <a href="/contact" class="btn btn--light theater__book" id="theaterBook">Book Similar Edit →</a>
+          <button type="button" class="theater__close" id="theaterClose" aria-label="Close video modal">×</button>
+        </div>
+      </div>
+      <div class="theater__stage">
+        <div class="theater__frame" id="theaterFrame"></div>
+      </div>
+      <div class="theater__foot">
+        <span class="theater__count" id="theaterCount">01 / 01</span>
+        <div class="theater__nav">
+          <button type="button" class="arrow" id="theaterPrev" aria-label="Previous video">←</button>
+          <button type="button" class="arrow" id="theaterNext" aria-label="Next video">→</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+
+  const frame = $("#theaterFrame", el);
+  const titleEl = $("#theaterTitle", el);
+  const tagEl = $("#theaterTag", el);
+  const bookEl = $("#theaterBook", el);
+  const countEl = $("#theaterCount", el);
+  const prevBtn = $("#theaterPrev", el);
+  const nextBtn = $("#theaterNext", el);
+  const closeBtn = $("#theaterClose", el);
+
+  let items = [];
+  let idx = 0;
+
+  const render = () => {
+    const entry = items[idx];
+    if (!entry) return;
+    const { item, vertical } = entry;
+    tagEl.textContent = (item.tag || (vertical ? "9:16 REEL" : "16:9 FILM")).toUpperCase();
+    titleEl.textContent = item.title;
+    frame.classList.toggle("is-vertical", !!vertical);
+    frame.innerHTML = "";
+    const iframe = document.createElement("iframe");
+    iframe.src = getEmbedUrl(item);
+    iframe.title = item.title;
+    iframe.className = "theater__video";
+    iframe.id = "theaterVideoFrame";
+    iframe.setAttribute("data-testid", "theater-iframe");
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.loading = "eager";
+    frame.appendChild(iframe);
+    const service = getServiceForItem(item, vertical);
+    bookEl.href = `/contact?style=${encodeURIComponent(item.title)}&service=${encodeURIComponent(service)}`;
+    countEl.textContent = `${pad(idx + 1)} / ${pad(items.length)}`;
+    prevBtn.disabled = items.length <= 1;
+    nextBtn.disabled = items.length <= 1;
+  };
+
+  const close = () => {
+    el.classList.remove("is-open");
+    document.documentElement.classList.remove("theater-open");
+    el.setAttribute("aria-hidden", "true");
+    frame.innerHTML = "";
+    setTimeout(() => {
+      if (!el.classList.contains("is-open")) el.hidden = true;
+    }, 260);
+  };
+
+  const step = (dir) => {
+    if (items.length <= 1) return;
+    idx = (idx + dir + items.length) % items.length;
+    render();
+  };
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+  el.addEventListener("click", (e) => {
+    if (e.target === el || e.target.classList.contains("theater__stage")) close();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (el.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+
+  theaterCtrl = {
+    open(list, startIndex = 0) {
+      items = list;
+      idx = clamp(startIndex, 0, Math.max(0, list.length - 1));
+      el.hidden = false;
+      el.setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("theater-open");
+      render();
+      requestAnimationFrame(() => el.classList.add("is-open"));
+    },
+  };
+  return theaterCtrl;
+}
+
 /* ---------------- Video players ---------------- */
-function makePlayer({ id, drive, fb, thumb, fallback, title, tag }, index, vertical = false) {
+function makePlayer(item, index, vertical = false, listRef = null) {
+  const { id, drive, thumb, fallback, title, tag, niche, preview } = item;
   const el = document.createElement("div");
   el.className = "player" + (vertical ? "" : " player--wide");
   el.dataset.cursor = "play";
+  if (niche) el.dataset.niche = niche;
   el.tabIndex = 0;
   el.setAttribute("role", "button");
   el.setAttribute("aria-label", `Play ${title}`);
@@ -126,20 +271,44 @@ function makePlayer({ id, drive, fb, thumb, fallback, title, tag }, index, verti
     }
   });
 
+  if (finePointer && !reduceMotion && preview && drive) {
+    let previewVideo = null;
+    el.addEventListener("pointerenter", () => {
+      if (previewVideo) return;
+      previewVideo = document.createElement("video");
+      previewVideo.className = "player__preview";
+      previewVideo.src = `assets/previews/${drive}.mp4`;
+      previewVideo.muted = true;
+      previewVideo.loop = true;
+      previewVideo.playsInline = true;
+      previewVideo.autoplay = true;
+      previewVideo.preload = "auto";
+      previewVideo.addEventListener("playing", () => el.classList.add("is-previewing"), { once: true });
+      el.insertBefore(previewVideo, img.nextSibling);
+      previewVideo.play().catch(() => {});
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("is-previewing");
+      if (previewVideo) {
+        const ref = previewVideo;
+        previewVideo = null;
+        ref.pause();
+        setTimeout(() => ref.remove(), 220);
+      }
+    });
+  }
+
   const play = () => {
-    if (el.classList.contains("playing")) return;
-    el.classList.add("playing");
-    el.dataset.cursor = "";
-    const f = document.createElement("iframe");
-    f.src = fb
-      ? `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(fb)}&show_text=false&autoplay=true&width=${Math.round(el.clientWidth) || 300}`
-      : drive
-      ? `https://drive.google.com/file/d/${drive}/preview`
-      : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-    f.title = title;
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    el.appendChild(f);
+    el.classList.remove("is-previewing");
+    el.querySelector("video.player__preview")?.pause();
+    const visibleItems = listRef
+      ? listRef.filter((entry) => !entry.el || !entry.el.hidden)
+      : [{ item, vertical }];
+    const activeIdx = Math.max(
+      0,
+      visibleItems.findIndex((entry) => entry.item === item)
+    );
+    getTheater().open(visibleItems, activeIdx);
   };
   el.addEventListener("click", play);
   el.addEventListener("keydown", (e) => {
@@ -151,7 +320,6 @@ function makePlayer({ id, drive, fb, thumb, fallback, title, tag }, index, verti
 
   if (finePointer && !reduceMotion) {
     el.addEventListener("pointermove", (e) => {
-      if (el.classList.contains("playing")) return;
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
@@ -167,13 +335,26 @@ function makePlayer({ id, drive, fb, thumb, fallback, title, tag }, index, verti
 }
 
 function buildWork() {
+  const fillGroup = (container, list, vertical) => {
+    const entries = [];
+    list.forEach((raw, i) => {
+      const item = vertical ? { tag: "9:16", ...raw } : raw;
+      const entry = { item, vertical, el: null };
+      entries.push(entry);
+      entry.el = makePlayer(item, i, vertical, entries);
+      container.appendChild(entry.el);
+    });
+    return entries;
+  };
+
   const lf = $("#longForm");
   if (lf) {
     lf.classList.toggle("is-single", CONTENT.longForm.length === 1);
-    CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
+    fillGroup(lf, CONTENT.longForm, false);
   }
   const sh = $("#shorts");
-  if (sh) CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ tag: "9:16", ...v }, i, true)));
+  if (sh) fillGroup(sh, CONTENT.shorts, true);
+
   if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
     $("#showreelBlock").hidden = false;
     $("#showreelPlayer").replaceWith(makePlayer({ id: CONTENT.showreel, title: "Showreel 2026" }, 0));
@@ -183,25 +364,79 @@ function buildWork() {
   const pShort = $("#portfolioShortGrid");
   if (pLong) {
     pLong.classList.toggle("is-single", CONTENT.longForm.length === 1);
-    CONTENT.longForm.forEach((v, i) => pLong.appendChild(makePlayer(v, i)));
+    fillGroup(pLong, CONTENT.longForm, false);
   }
-  if (pShort) CONTENT.shorts.forEach((v, i) => pShort.appendChild(makePlayer({ tag: "9:16", ...v }, i, true)));
+  if (pShort) fillGroup(pShort, CONTENT.shorts, true);
 }
 
 function initPortfolioFilters() {
-  const btns = $$(".filter-btn");
+  const formatBtns = $$(".filter-btn");
+  const nicheBtns = $$(".niche-btn");
   const longSection = $("#pfLongSection");
   const shortSection = $("#pfShortSection");
-  if (!btns.length || !longSection || !shortSection) return;
-  btns.forEach((btn) => {
+  const countEl = $("#filterCount");
+  const emptyEl = $("#pfEmpty");
+  const resetBtn = $("#pfResetBtn");
+  if (!formatBtns.length || !longSection || !shortSection) return;
+
+  let activeFormat = "all";
+  let activeNiche = "all";
+
+  const applyFilters = () => {
+    let longVisible = 0;
+    let shortVisible = 0;
+    const totalCards = $$("#portfolioLongGrid .player, #portfolioShortGrid .player").length;
+
+    $$("#portfolioLongGrid .player").forEach((card) => {
+      const show = (activeFormat === "all" || activeFormat === "long") &&
+        (activeNiche === "all" || card.dataset.niche === activeNiche);
+      card.hidden = !show;
+      if (show) longVisible++;
+    });
+
+    $$("#portfolioShortGrid .player").forEach((card) => {
+      const show = (activeFormat === "all" || activeFormat === "short") &&
+        (activeNiche === "all" || card.dataset.niche === activeNiche);
+      card.hidden = !show;
+      if (show) shortVisible++;
+    });
+
+    longSection.hidden = longVisible === 0;
+    shortSection.hidden = shortVisible === 0;
+    const totalVisible = longVisible + shortVisible;
+    if (emptyEl) emptyEl.hidden = totalVisible > 0;
+    if (countEl) countEl.textContent = `Showing ${totalVisible} of ${totalCards} edits`;
+  };
+
+  formatBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      btns.forEach((b) => b.classList.remove("is-active"));
+      formatBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
-      const filter = btn.dataset.filter;
-      longSection.hidden = filter === "short";
-      shortSection.hidden = filter === "long";
+      activeFormat = btn.dataset.filter || "all";
+      applyFilters();
     });
   });
+
+  nicheBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      nicheBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeNiche = btn.dataset.niche || "all";
+      applyFilters();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeFormat = "all";
+      activeNiche = "all";
+      formatBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === "all"));
+      nicheBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.niche === "all"));
+      applyFilters();
+    });
+  }
+
+  applyFilters();
 }
 
 /* ---------------- Sliding rows with arrows ---------------- */
@@ -744,6 +979,78 @@ function initMagnetic() {
   });
 }
 
+/* ---------------- Raw vs Final Comparison Slider ---------------- */
+function initCompareSlider() {
+  const stage = $("#compareStage");
+  if (!stage) return;
+  const rawImg = $("#compareRawImg");
+  const finalImg = $("#compareFinalImg");
+  const caption = $("#compareCaption");
+  const tabs = $$(".compare-tab");
+
+  const PRESETS = {
+    sa: {
+      raw: "assets/compare/sa-raw.webp",
+      final: "assets/compare/sa-final.webp",
+      note: "Sunamganj Aerial — Flat camera log graded into crisp cinema contrast & sky depth",
+    },
+    re: {
+      raw: "assets/compare/re-raw.webp",
+      final: "assets/compare/re-final.webp",
+      note: "4K Real Estate — Ungraded field shoot balanced with warm skin tones & rich greenery",
+    },
+    pt: {
+      raw: "assets/compare/pt-raw.webp",
+      final: "assets/compare/pt-final.webp",
+      note: "US Studio Shoot — Raw studio log graded into sharp commercial key lighting",
+    },
+  };
+
+  const setPos = (pct) => {
+    const val = Math.round(clamp(pct, 6, 94) * 10) / 10;
+    stage.style.setProperty("--pos", `${val}%`);
+    stage.setAttribute("aria-valuenow", String(Math.round(val)));
+  };
+
+  let dragging = false;
+  const updateFromEvent = (e) => {
+    const r = stage.getBoundingClientRect();
+    setPos(((e.clientX - r.left) / r.width) * 100);
+  };
+
+  stage.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    stage.setPointerCapture?.(e.pointerId);
+    updateFromEvent(e);
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (dragging) updateFromEvent(e);
+  });
+  const endDrag = () => (dragging = false);
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("keydown", (e) => {
+    const cur = parseFloat(stage.getAttribute("aria-valuenow") || "50");
+    if (e.key === "ArrowLeft") setPos(cur - 5);
+    else if (e.key === "ArrowRight") setPos(cur + 5);
+  });
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const preset = PRESETS[tab.dataset.preset];
+      if (!preset) return;
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      rawImg.src = preset.raw;
+      finalImg.src = preset.final;
+      if (caption) caption.textContent = preset.note;
+    });
+  });
+
+  setPos(50);
+}
+
+/* ---------------- Contact & Quote Calculator ---------------- */
 function initContact() {
   const btn = $("#copyEmail");
   const tip = $("#copyTip");
@@ -768,12 +1075,91 @@ function initContact() {
   if (form) {
     const status = $("#briefStatus");
     const emailBtn = $("#sendBriefEmail");
+    const briefOnlyBtn = $("#submitBriefOnly");
+    const serviceEl = $("#briefService");
+    const notesEl = $("#briefNotes");
+    const styleWrap = $("#styleRefWrap");
+    const styleNameEl = $("#styleRefName");
+    const styleClear = $("#styleRefClear");
+
+    // Scope & Price Calculator
+    const calcFormat = $("#calcFormat");
+    const calcQty = $("#calcQty");
+    const calcDepth = $("#calcDepth");
+    const calcSpeed = $("#calcSpeed");
+    const calcPriceEl = $("#calcPrice");
+    const calcNoteEl = $("#calcNote");
+
+    const FORMAT_CFG = {
+      "Short-Form Video Editing": { min: 35, max: 55 },
+      "YouTube & Documentaries": { min: 110, max: 165 },
+      "SaaS & Product Promos": { min: 150, max: 220 },
+      "Commercial Video Ads": { min: 140, max: 210 },
+      "Sound & Color Grading": { min: 65, max: 95 },
+    };
+    const QTY_MULT = { "1": { count: 1, disc: 1, label: "Single Edit" }, "4": { count: 4, disc: 0.9, label: "4-Video Pack · 10% off" }, "12": { count: 12, disc: 0.8, label: "12-Video Retainer · 20% off" } };
+    const DEPTH_MULT = { clean: 1, motion: 1.35, custom: 1.7 };
+    const SPEED_MULT = { standard: 1, express: 1.25 };
+
+    let currentEstimate = "Custom quote";
+    const updateEstimate = (syncService = false) => {
+      if (!calcFormat || !calcPriceEl) return;
+      const fmt = calcFormat.value;
+      if (syncService && serviceEl) serviceEl.value = fmt;
+      const base = FORMAT_CFG[fmt] || FORMAT_CFG["Short-Form Video Editing"];
+      const qty = QTY_MULT[calcQty?.value || "1"] || QTY_MULT["1"];
+      const dm = DEPTH_MULT[calcDepth?.value || "motion"] || 1;
+      const sm = SPEED_MULT[calcSpeed?.value || "standard"] || 1;
+      const lo = Math.round((base.min * qty.count * qty.disc * dm * sm) / 5) * 5;
+      const hi = Math.round((base.max * qty.count * qty.disc * dm * sm) / 5) * 5;
+      currentEstimate = `$${lo}–$${hi} USD (${qty.label})`;
+      calcPriceEl.textContent = `$${lo} – $${hi}`;
+      if (calcNoteEl) {
+        const speedLabel = calcSpeed?.value === "express" ? "24h Express" : "48h Delivery";
+        calcNoteEl.textContent = `${qty.label} · ${speedLabel}`;
+      }
+    };
+
+    if (calcFormat) {
+      calcFormat.addEventListener("change", () => updateEstimate(true));
+      [calcQty, calcDepth, calcSpeed].forEach((s) => s?.addEventListener("change", () => updateEstimate(false)));
+      if (serviceEl) {
+        serviceEl.addEventListener("change", () => {
+          calcFormat.value = serviceEl.value;
+          updateEstimate(false);
+        });
+      }
+    }
+
+    // URL pre-fill from Theater "Book Similar Edit"
+    const params = new URLSearchParams(window.location.search);
+    let activeStyleRef = params.get("style")?.trim() || "";
+    const reqService = params.get("service")?.trim() || "";
+    if (reqService && serviceEl && FORMAT_CFG[reqService]) {
+      serviceEl.value = reqService;
+      if (calcFormat) calcFormat.value = reqService;
+    }
+    if (activeStyleRef && styleWrap && styleNameEl) {
+      styleNameEl.textContent = activeStyleRef;
+      styleWrap.hidden = false;
+      if (notesEl && !notesEl.value.trim()) {
+        notesEl.value = `I'd like an edit styled like "${activeStyleRef}". Footage details: `;
+      }
+    }
+    if (styleClear) {
+      styleClear.addEventListener("click", () => {
+        activeStyleRef = "";
+        if (styleWrap) styleWrap.hidden = true;
+      });
+    }
+    updateEstimate(false);
+
     const buildBrief = () => {
       const name = $("#briefName")?.value.trim() || "";
       const contact = $("#briefContact")?.value.trim() || "";
-      const service = $("#briefService")?.value || "Video Editing";
-      const notes = $("#briefNotes")?.value.trim() || "";
-      return { name, contact, service, notes };
+      const service = serviceEl?.value || "Video Editing";
+      const notes = notesEl?.value.trim() || "";
+      return { name, contact, service, estimate: currentEstimate, styleRef: activeStyleRef, notes };
     };
     const showStatus = (msg, ok = false) => {
       if (!status) return;
@@ -781,8 +1167,18 @@ function initContact() {
       status.classList.toggle("is-error", !ok);
       status.hidden = false;
     };
-    const formatMsg = ({ name, contact, service, notes }) =>
-      `Hi Md Rakibul Hasan / Zentic Media,\n\nName: ${name}\nContact: ${contact}\nService: ${service}\nProject Details:\n${notes}`;
+    const formatMsg = ({ name, contact, service, estimate, styleRef, notes }) =>
+      `Hi Md Rakibul Hasan / Zentic Media,\n\nName: ${name}\nContact: ${contact}\nService: ${service}\nEstimate: ${estimate}` +
+      (styleRef ? `\nReference Style: ${styleRef}` : "") +
+      `\nProject Details:\n${notes}`;
+
+    const sendLeadApi = (payload, keepalive = false) =>
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive,
+      });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -791,10 +1187,35 @@ function initContact() {
         showStatus("Please enter your name and WhatsApp or email.", false);
         return;
       }
+      sendLeadApi(b, true).catch(() => {});
       const url = `${CONTENT.whatsapp}?text=${encodeURIComponent(formatMsg(b))}`;
-      showStatus("Opening WhatsApp with your brief...", true);
+      showStatus("Brief logged & opening WhatsApp...", true);
       window.open(url, "_blank", "noopener");
     });
+
+    if (briefOnlyBtn) {
+      briefOnlyBtn.addEventListener("click", async () => {
+        const b = buildBrief();
+        if (!b.name || !b.contact) {
+          showStatus("Please enter your name and WhatsApp or email.", false);
+          return;
+        }
+        const origLabel = briefOnlyBtn.textContent;
+        briefOnlyBtn.disabled = true;
+        briefOnlyBtn.textContent = "Sending...";
+        try {
+          const resp = await sendLeadApi(b);
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) throw new Error(data.error || "Could not send brief");
+          showStatus(data.message || "Brief sent! We will reply within 2 hours.", true);
+        } catch (err) {
+          showStatus(err.message || "Network error — please try WhatsApp.", false);
+        } finally {
+          briefOnlyBtn.disabled = false;
+          briefOnlyBtn.textContent = origLabel;
+        }
+      });
+    }
 
     if (emailBtn) {
       emailBtn.addEventListener("click", () => {
@@ -803,6 +1224,7 @@ function initContact() {
           showStatus("Please enter your name and WhatsApp or email.", false);
           return;
         }
+        sendLeadApi(b, true).catch(() => {});
         const subject = encodeURIComponent(`Project Inquiry — ${b.service} (${b.name})`);
         const body = encodeURIComponent(formatMsg(b));
         window.location.href = `mailto:technicalrakib999@gmail.com?subject=${subject}&body=${body}`;
@@ -1050,6 +1472,7 @@ function initMarquee() {
 initMarquee();
 buildWork();
 initPortfolioFilters();
+initCompareSlider();
 initRails();
 initReveal();
 initNav();

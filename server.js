@@ -86,6 +86,29 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
+function readRequestBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk;
+      if (body.length > 1e6) {
+        req.destroy();
+        reject(new Error('Payload too large'));
+      }
+    });
+    req.on('end', () => {
+      if (!body) return resolve({});
+      try {
+        resolve(JSON.parse(body));
+      } catch (e) {
+        const qs = require('querystring');
+        resolve(qs.parse(body));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
 const server = http.createServer((req, res) => {
   const [rawPath, rawQuery] = req.url.split('?');
   const queryStr = rawQuery ? `?${rawQuery}` : '';
@@ -102,28 +125,56 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Handle Application Submission to Telegram Bot
-  if (req.method === 'POST' && (rawPath === '/api/apply' || rawPath === '/api/apply/')) {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk;
-      if (body.length > 1e6) {
-        req.destroy();
-      }
-    });
+  // Handle Client Project Brief to Telegram Bot
+  if (req.method === 'POST' && (rawPath === '/api/contact' || rawPath === '/api/contact/')) {
+    readRequestBody(req)
+      .then(async (data) => {
+        const name = (data.name || '').trim();
+        const contact = (data.contact || '').trim();
+        if (!name || !contact) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ ok: false, error: 'Name and contact are required.' }));
+          return;
+        }
+        const service = (data.service || 'Video Editing').trim();
+        const estimate = (data.estimate || 'Custom quote').trim();
+        const styleRef = (data.styleRef || '').trim();
+        const notes = (data.notes || 'None').trim();
+        const nowStr = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'short' });
 
-    req.on('end', async () => {
-      try {
-        let data = {};
-        if (body) {
-          try {
-            data = JSON.parse(body);
-          } catch (e) {
-            const qs = require('querystring');
-            data = qs.parse(body);
-          }
+        const tgMessage =
+          `🎬 <b>NEW ZENTIC PROJECT LEAD</b>\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
+          `📞 <b>Contact:</b> ${escapeHtml(contact)}\n` +
+          `🎞️ <b>Service:</b> ${escapeHtml(service)}\n` +
+          `💵 <b>Estimate:</b> ${escapeHtml(estimate)}\n` +
+          (styleRef ? `🎯 <b>Reference Style:</b> ${escapeHtml(styleRef)}\n` : '') +
+          `\n📝 <b>Project Brief:</b>\n${escapeHtml(notes)}\n` +
+          `━━━━━━━━━━━━━━━━━━━━\n` +
+          `🕒 <i>Received: ${nowStr} (BST)</i>`;
+
+        try {
+          await sendTelegramMessage(tgMessage);
+        } catch (tgErr) {
+          console.error('Failed to dispatch contact telegram lead:', tgErr);
         }
 
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ ok: true, message: 'Lead received and sent to Zentic studio team.' }));
+      })
+      .catch((err) => {
+        console.error('Error handling /api/contact:', err);
+        res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ ok: false, error: 'Server error processing brief.' }));
+      });
+    return;
+  }
+
+  // Handle Application Submission to Telegram Bot
+  if (req.method === 'POST' && (rawPath === '/api/apply' || rawPath === '/api/apply/')) {
+    readRequestBody(req)
+      .then(async (data) => {
         const name = data.name || 'Anonymous';
         const wa = data.wa || data.whatsapp || 'N/A';
         const em = data.em || data.email || 'N/A';
@@ -170,15 +221,15 @@ const server = http.createServer((req, res) => {
           'Access-Control-Allow-Origin': '*'
         });
         res.end(JSON.stringify({ ok: true, message: 'Application received and forwarded to Telegram.' }));
-      } catch (err) {
+      })
+      .catch((err) => {
         console.error('Error handling /api/apply:', err);
         res.writeHead(500, {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         });
         res.end(JSON.stringify({ ok: false, error: 'Server error processing application' }));
-      }
-    });
+      });
     return;
   }
 
