@@ -90,7 +90,7 @@ async function sendTelegramVideo(filePath, caption, replyMarkup = null) {
 function sanitizeVideoUrl(raw) {
   const val = (raw || '').trim();
   if (!val) return '';
-  if (/^https:\/\/(drive\.google\.com|youtu\.be|www\.youtube\.com|www\.facebook\.com)\//i.test(val)) {
+  if (/^https:\/\/(drive\.google\.com|youtu\.be|www\.youtube\.com|www\.facebook\.com|www\.pinterest\.com)\//i.test(val)) {
     return val;
   }
   return '';
@@ -171,6 +171,7 @@ const server = http.createServer((req, res) => {
         const service = (data.service || 'Video Editing').trim();
         const estimate = (data.estimate || '').trim();
         const styleRef = (data.styleRef || '').trim();
+        const styleCredit = (data.styleCredit || '').trim();
         const styleUrl = sanitizeVideoUrl(data.styleUrl);
         const safeDriveId = /^[A-Za-z0-9_-]{15,}$/.test((data.styleDriveId || '').trim())
           ? data.styleDriveId.trim()
@@ -184,7 +185,7 @@ const server = http.createServer((req, res) => {
           `⚡ <b>Mode:</b> ${mode === 'detailed' ? 'Full Brief &amp; Calculator' : 'Quick Style Request ("Want edit like this")'}\n` +
           `👤 <b>Name:</b> ${escapeHtml(name)}\n` +
           `📞 <b>Contact:</b> ${escapeHtml(contact)}\n` +
-          (styleRef ? `🎯 <b>Reference Style:</b> ${escapeHtml(styleRef)}\n` : '') +
+          (styleRef ? `🎯 <b>Reference Style:</b> ${escapeHtml(styleRef)}${styleCredit ? ` <i>(Inspiration · ${escapeHtml(styleCredit)})</i>` : ''}\n` : '') +
           (styleUrl ? `🔗 <b>Watch Video:</b> ${escapeHtml(styleUrl)}\n` : '') +
           `🎞️ <b>Service:</b> ${escapeHtml(service)}\n` +
           (estimate ? `💵 <b>Estimate:</b> ${escapeHtml(estimate)}\n` : '') +
@@ -193,7 +194,7 @@ const server = http.createServer((req, res) => {
           `🕒 <i>Received: ${nowStr} (BST)</i>`;
 
         const replyMarkup = styleUrl
-          ? { inline_keyboard: [[{ text: '🎬 Watch Reference Video', url: styleUrl }]] }
+          ? { inline_keyboard: [[{ text: styleCredit ? '🎯 View Style Pin on Pinterest' : '🎬 Watch Reference Video', url: styleUrl }]] }
           : null;
 
         try {
