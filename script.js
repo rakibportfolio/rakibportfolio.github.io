@@ -8,21 +8,9 @@ const CONTENT = {
   showreel: "",
   longForm: [
     {
-      id: "JySj-Hs28-4",
-      thumb: "https://img.youtube.com/vi/JySj-Hs28-4/sddefault.jpg",
-      fallback: "https://img.youtube.com/vi/JySj-Hs28-4/hqdefault.jpg",
-      title: "Bangla Promo Film",
-      tag: "Promo · 16:9",
-    },
-    {
       id: "9htGN34HT3g",
       title: "High-Impact Brand Ad",
       tag: "Commercial · 16:9",
-    },
-    {
-      id: "Gv3dhiOLS80",
-      title: "Creative Campaign Film",
-      tag: "Launch Ad · 16:9",
     },
   ],
   shorts: [
@@ -36,6 +24,8 @@ const CONTENT = {
     { id: "Zh_E8NwuK7w", title: "Kinetic Captions" },
     { id: "U9X5O_1PfrY", title: "Fast-Cut Motion Reel" },
     { id: "tNnOzQMEmmg", title: "Direct-Response Ad" },
+    { id: "JySj-Hs28-4", title: "Bangla Promo Short" },
+    { id: "Gv3dhiOLS80", title: "Story Hook Reel" },
   ],
 };
 
@@ -127,7 +117,10 @@ function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = f
 
 function buildWork() {
   const lf = $("#longForm");
-  if (lf) CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
+  if (lf) {
+    lf.classList.toggle("is-single", CONTENT.longForm.length === 1);
+    CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
+  }
   const sh = $("#shorts");
   if (sh) CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
   if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
@@ -137,7 +130,10 @@ function buildWork() {
 
   const pLong = $("#portfolioLongGrid");
   const pShort = $("#portfolioShortGrid");
-  if (pLong) CONTENT.longForm.forEach((v, i) => pLong.appendChild(makePlayer(v, i)));
+  if (pLong) {
+    pLong.classList.toggle("is-single", CONTENT.longForm.length === 1);
+    CONTENT.longForm.forEach((v, i) => pLong.appendChild(makePlayer(v, i)));
+  }
   if (pShort) CONTENT.shorts.forEach((v, i) => pShort.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
 }
 
