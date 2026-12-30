@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#08010E" />
+  <meta name="theme-color" content="#111113" />
   <title>Zentic Media — Video Editing &amp; Creative Production Agency</title>
   <meta name="description" content="Official website of Zentic Media. High-retention video editing, motion graphics, YouTube cuts, viral short-form reels, SaaS promos &amp; commercial video ads." />
   <meta name="keywords" content="Zentic Media, Zentic, Video Editing Agency, High Retention Video Editing, SaaS Video Production, YouTube Video Editing, Motion Graphics, Commercial Video Ads, Short Form Reels" />
@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
 
@@ -70,44 +70,44 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="spectrum" aria-hidden="true"></div>
 
-  <!-- Floating Glass Navbar -->
+  <!-- Floating Glass Navbar (always fixed) -->
   <header class="nav" id="nav">
-    <a class="nav__brand" href="#top" aria-label="Zentic Media, home">
+    <a class="nav__brand" href="/" aria-label="Zentic Media, home">
       <img src="assets/zentic_logo.png" alt="Zentic Media" class="nav__logo" />
     </a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#work">Work</a>
+      <a href="/" class="is-active">Home</a>
+      <a href="/portfolio" class="nav__mobile">Portfolio</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#about">Studio</a>
-      <a href="#contact" class="nav__cta">Let’s talk</a>
+      <a href="/contact" class="nav__cta">Contact</a>
     </nav>
   </header>
 
   <main id="top">
 
-    <!-- HERO + HANGING AGENCY STUDIO PASS -->
+    <!-- HERO + HANGING FOUNDER STUDIO PASS -->
     <section class="hero" id="hero">
       <div class="hero__copy">
         <p class="chip"><span class="dot dot--live"></span>Video Editing Agency · Now Booking Projects</p>
         <h1 class="hero__title">
           <span class="line"><span>Zentic</span></span>
-          <span class="line"><span class="hero__accent">Media<span class="hero__dot">.</span></span></span>
+          <span class="line"><span>Media<span class="hero__dot">.</span></span></span>
         </h1>
         <p class="hero__sub">
           We turn raw footage into <strong>high-retention YouTube films</strong>, <strong>viral short-form Reels</strong> &amp; <strong>conversion-focused SaaS ads</strong>.
         </p>
         <div class="hero__actions">
-          <a href="#work" class="btn btn--accent magnetic">See our work →</a>
-          <a href="#contact" class="btn btn--ghost magnetic">Start a project</a>
+          <a href="#work" class="btn btn--light magnetic">See our work</a>
+          <a href="/contact" class="btn btn--ghost magnetic">Start a project</a>
         </div>
         <div class="hero__tools">
           <div class="hero__tool-icons" aria-hidden="true">
             <span class="tool tool--ae">Ae</span>
             <span class="tool tool--pr">Pr</span>
-            <span class="tool tool--dr">Dr</span>
           </div>
-          <span class="hero__tools-text">After Effects · Premiere Pro · DaVinci Resolve</span>
+          <span class="hero__tools-text">After Effects · Premiere Pro</span>
         </div>
       </div>
 
@@ -115,9 +115,9 @@
         <svg class="lanyard" id="lanyard" aria-hidden="true">
           <defs>
             <linearGradient id="strapShade" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#580B82" />
-              <stop offset="50%" stop-color="#B800F5" />
-              <stop offset="100%" stop-color="#580B82" />
+              <stop offset="0%" stop-color="#b82924" />
+              <stop offset="50%" stop-color="#e5484d" />
+              <stop offset="100%" stop-color="#b82924" />
             </linearGradient>
           </defs>
           <path id="strapPath" class="lanyard__strap" d="" />
@@ -135,7 +135,7 @@
               <span class="card__rec"><i></i>REC</span>
             </div>
             <div class="card__photo">
-              <img src="assets/founder-card.webp?v=2" alt="Md Rakibul Hasan — Founder &amp; CEO of Zentic Media" draggable="false" decoding="async" />
+              <img src="assets/founder-card.webp?v=3" alt="Md Rakibul Hasan — Founder &amp; CEO of Zentic Media" draggable="false" decoding="async" />
               <span class="card__corner tl"></span><span class="card__corner tr"></span>
               <span class="card__corner bl"></span><span class="card__corner br"></span>
             </div>
@@ -170,10 +170,13 @@
 
     <!-- WORK -->
     <section class="section" id="work">
-      <div class="section__head reveal">
-        <p class="eyebrow">01 — Selected work</p>
-        <h2>Edits that hold attention.</h2>
-        <p class="lead">Promotional campaigns and brand films engineered to convert, plus high-retention short-form built to stop the scroll.</p>
+      <div class="section__head section__bar reveal" style="max-width:none;">
+        <div>
+          <p class="eyebrow">01 — Selected work</p>
+          <h2>Edits that hold attention.</h2>
+          <p class="lead">Promotional campaigns and brand films engineered to convert, plus high-retention short-form built to stop the scroll.</p>
+        </div>
+        <a href="/portfolio" class="btn btn--ghost magnetic">View Portfolio Page →</a>
       </div>
 
       <div class="block reveal" id="showreelBlock" hidden>
@@ -240,9 +243,9 @@
           <p>Performance-engineered direct-response Meta &amp; TikTok video creatives with A/B hook variations built to scale acquisition.</p>
         </article>
         <article class="svc-tile reveal">
-          <div class="svc-tile__top"><span class="svc-tile__num">05</span><span class="svc-tile__tag">-14 LUFS · LUT</span></div>
+          <div class="svc-tile__top"><span class="svc-tile__num">05</span><span class="svc-tile__tag">-14 LUFS · LUMETRI</span></div>
           <h3>Sound &amp; Color Grading</h3>
-          <p>Layered spatial sound design, crisp voice clarity EQ and custom DaVinci Resolve cinema LUTs for broadcast-grade impact.</p>
+          <p>Layered spatial sound design, crisp voice clarity EQ and custom Premiere Pro Lumetri color grades for broadcast-grade impact.</p>
         </article>
       </div>
     </section>
@@ -315,7 +318,7 @@
         <div class="spidey__frame">
           <img class="spidey__base" src="assets/zentic-about-base.webp" alt="Zentic Media 3D Studio Emblem" draggable="false" loading="lazy" decoding="async" />
           <div class="spidey__mask" id="spideyMask">
-            <img class="spidey__alt" id="spideyAlt" src="assets/zentic-about-reveal.webp?v=2" alt="" draggable="false" decoding="async" />
+            <img class="spidey__alt" id="spideyAlt" src="assets/zentic-about-reveal.webp?v=3" alt="" draggable="false" decoding="async" />
             <canvas class="spidey__fallback" id="spideyFallback"></canvas>
           </div>
           <span class="spidey__ring" id="spideyRing"></span>
@@ -338,7 +341,7 @@
         </div>
         <div class="crew reveal">
           <div class="crew__member">
-            <img src="assets/team_ceo.jpg?v=2" alt="Md Rakibul Hasan" loading="lazy" />
+            <img src="assets/team_ceo.jpg?v=3" alt="Md Rakibul Hasan" loading="lazy" />
             <div><b>Md Rakibul Hasan</b><small>Founder &amp; CEO</small></div>
           </div>
           <div class="crew__member">
@@ -423,6 +426,6 @@
     <span class="cring__halo"></span><span class="cring__ring"></span><span class="cring__dot"></span>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

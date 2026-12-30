@@ -189,14 +189,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Redirect legacy subpage paths cleanly to matching sections of the unified portfolio
+  // Redirect legacy section paths while preserving dedicated /portfolio and /contact pages
   const sectionRedirects = {
-    '/portfolio': '/#work',
     '/services': '/#services',
     '/case-studies': '/#process',
     '/about': '/#about',
-    '/our-team': '/#about',
-    '/contact': '/#contact'
+    '/our-team': '/#about'
   };
   const cleanLookup = rawPath.replace(/\/+$/, '').replace(/\.html$/, '');
   if (sectionRedirects[cleanLookup]) {

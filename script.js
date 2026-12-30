@@ -127,19 +127,41 @@ function makePlayer({ id, fb, thumb, fallback, title, tag }, index, vertical = f
 
 function buildWork() {
   const lf = $("#longForm");
-  CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
+  if (lf) CONTENT.longForm.forEach((v, i) => lf.appendChild(makePlayer(v, i)));
   const sh = $("#shorts");
-  CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
-  if (CONTENT.showreel) {
+  if (sh) CONTENT.shorts.forEach((v, i) => sh.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
+  if (CONTENT.showreel && $("#showreelBlock") && $("#showreelPlayer")) {
     $("#showreelBlock").hidden = false;
     $("#showreelPlayer").replaceWith(makePlayer({ id: CONTENT.showreel, title: "Showreel 2026" }, 0));
   }
+
+  const pLong = $("#portfolioLongGrid");
+  const pShort = $("#portfolioShortGrid");
+  if (pLong) CONTENT.longForm.forEach((v, i) => pLong.appendChild(makePlayer(v, i)));
+  if (pShort) CONTENT.shorts.forEach((v, i) => pShort.appendChild(makePlayer({ ...v, tag: "9:16" }, i, true)));
+}
+
+function initPortfolioFilters() {
+  const btns = $$(".filter-btn");
+  const longSection = $("#pfLongSection");
+  const shortSection = $("#pfShortSection");
+  if (!btns.length || !longSection || !shortSection) return;
+  btns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const filter = btn.dataset.filter;
+      longSection.hidden = filter === "short";
+      shortSection.hidden = filter === "long";
+    });
+  });
 }
 
 /* ---------------- Sliding rows with arrows ---------------- */
 function initRails() {
   $$(".rail-nav").forEach((nav) => {
     const rail = document.getElementById(nav.dataset.rail);
+    if (!rail) return;
     const [prev, next] = $$(".arrow", nav);
     const update = () => {
       const max = rail.scrollWidth - rail.clientWidth;
@@ -165,6 +187,11 @@ function initRails() {
 /* ---------------- Loader ---------------- */
 function runLoader(done) {
   const loader = $("#loader");
+  if (!loader) {
+    document.body.classList.add("is-loaded");
+    done();
+    return;
+  }
   const tc = $("#loaderTc");
   const bar = $("#loaderBar");
   const dur = reduceMotion ? 200 : 700;
@@ -195,6 +222,7 @@ function runLoader(done) {
 function initLanyard() {
   const stage = $("#stage");
   const card = $("#card");
+  if (!stage || !card) return { start() {}, settle() {} };
   const inner = $(".card__inner", card);
   const holo = $(".card__holo", card);
   const strap = $("#strapPath");
@@ -453,6 +481,7 @@ function initLanyard() {
 /* ---------------- Superhero Mask reveal ---------------- */
 function initSpidey() {
   const wrap = $("#spidey");
+  if (!wrap) return;
   const frame = $(".spidey__frame", wrap);
   const mask = $("#spideyMask");
   const ring = $("#spideyRing");
@@ -470,8 +499,8 @@ function initSpidey() {
       ctx.drawImage(base, 0, 0, S, S);
       ctx.globalCompositeOperation = "source-atop";
       const g = ctx.createRadialGradient(S * 0.55, S * 0.45, 40, S * 0.5, S * 0.5, S * 0.7);
-      g.addColorStop(0, "#E879F9");
-      g.addColorStop(1, "#580B82");
+      g.addColorStop(0, "#e5484d");
+      g.addColorStop(1, "#8f1d22");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, S, S);
     };
@@ -560,6 +589,7 @@ function initSpidey() {
 function initTimeline() {
   const section = $("#process");
   const nle = $("#nle");
+  if (!section || !nle) return;
   const tracks = $(".nle__tracks", nle);
   const lane = $(".track__lane", nle);
   const playhead = $("#playhead");
@@ -648,16 +678,10 @@ function initReveal() {
 
 function initNav() {
   const nav = $("#nav");
-  let last = window.scrollY;
-  window.addEventListener(
-    "scroll",
-    () => {
-      const y = window.scrollY;
-      nav.classList.toggle("is-hidden", y > last && y > 200);
-      last = y;
-    },
-    { passive: true }
-  );
+  if (!nav) return;
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 function initMagnetic() {
@@ -676,36 +700,89 @@ function initMagnetic() {
 function initContact() {
   const btn = $("#copyEmail");
   const tip = $("#copyTip");
-  btn.addEventListener("click", async () => {
-    const email = btn.dataset.email;
-    try {
-      await navigator.clipboard.writeText(email);
-      tip.textContent = "Copied ✓";
-      tip.classList.add("show");
-      setTimeout(() => {
-        tip.textContent = "Copy";
-        tip.classList.remove("show");
-      }, 1600);
-    } catch {
-      window.location.href = `mailto:${email}`;
+  if (btn && tip) {
+    btn.addEventListener("click", async () => {
+      const email = btn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        tip.textContent = "Copied ✓";
+        tip.classList.add("show");
+        setTimeout(() => {
+          tip.textContent = "Copy";
+          tip.classList.remove("show");
+        }, 1600);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
+  const form = $("#contactForm");
+  if (form) {
+    const status = $("#briefStatus");
+    const emailBtn = $("#sendBriefEmail");
+    const buildBrief = () => {
+      const name = $("#briefName")?.value.trim() || "";
+      const contact = $("#briefContact")?.value.trim() || "";
+      const service = $("#briefService")?.value || "Video Editing";
+      const notes = $("#briefNotes")?.value.trim() || "";
+      return { name, contact, service, notes };
+    };
+    const showStatus = (msg, ok = false) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle("is-error", !ok);
+      status.hidden = false;
+    };
+    const formatMsg = ({ name, contact, service, notes }) =>
+      `Hi Md Rakibul Hasan / Zentic Media,\n\nName: ${name}\nContact: ${contact}\nService: ${service}\nProject Details:\n${notes}`;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const b = buildBrief();
+      if (!b.name || !b.contact) {
+        showStatus("Please enter your name and WhatsApp or email.", false);
+        return;
+      }
+      const url = `${CONTENT.whatsapp}?text=${encodeURIComponent(formatMsg(b))}`;
+      showStatus("Opening WhatsApp with your brief...", true);
+      window.open(url, "_blank", "noopener");
+    });
+
+    if (emailBtn) {
+      emailBtn.addEventListener("click", () => {
+        const b = buildBrief();
+        if (!b.name || !b.contact) {
+          showStatus("Please enter your name and WhatsApp or email.", false);
+          return;
+        }
+        const subject = encodeURIComponent(`Project Inquiry — ${b.service} (${b.name})`);
+        const body = encodeURIComponent(formatMsg(b));
+        window.location.href = `mailto:technicalrakib999@gmail.com?subject=${subject}&body=${body}`;
+      });
     }
-  });
-  $("#year").textContent = new Date().getFullYear();
+  }
+
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
   const clock = $("#clock");
-  const fmt = new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Asia/Dhaka",
-  });
-  const t = () => (clock.textContent = fmt.format(new Date()));
-  t();
-  setInterval(t, 15000);
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Dhaka",
+    });
+    const t = () => (clock.textContent = fmt.format(new Date()));
+    t();
+    setInterval(t, 15000);
+  }
 }
 
 /* ---------------- "let's collab" goo button ---------------- */
 function initCollab() {
   const frame = $("#venomFrame");
   const hit = $("#venomHit");
+  if (!frame || !hit) return { start() {} };
   let geo = null,
     ready = false,
     rect = null;
@@ -806,8 +883,10 @@ function initCollab() {
   });
 
   hit.addEventListener("click", (e) => {
-    const c = $("#contact").getBoundingClientRect();
-    if (c.top < window.innerHeight * 0.5 && c.bottom > 0) {
+    const c = $("#contact");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.5 && r.bottom > 0) {
       e.preventDefault();
       window.open(CONTENT.whatsapp, "_blank", "noopener");
     }
@@ -923,6 +1002,7 @@ function initMarquee() {
 /* ---------------- Boot ---------------- */
 initMarquee();
 buildWork();
+initPortfolioFilters();
 initRails();
 initReveal();
 initNav();
